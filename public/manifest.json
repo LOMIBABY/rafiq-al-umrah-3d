@@ -1,0 +1,28 @@
+{
+  "name": "Rafiq Al-Umrah 3D | رفيق العمرة ثلاثي الأبعاد",
+  "short_name": "Rafiq Al-Umrah",
+  "description": "Interactive 3D Umrah companion strictly following authentic Prophetic Sunnah, with offline PWA support and recitation engine.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#051512",
+  "theme_color": "#06231d",
+  "dir": "auto",
+  "lang": "ar",
+  "categories": ["lifestyle", "education", "travel"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
