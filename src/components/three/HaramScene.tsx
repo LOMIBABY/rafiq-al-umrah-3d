@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useMemo, useRef } from 'react';
+import React, { Component, useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { createHaramTextures } from './proceduralTextures';
@@ -9,6 +9,83 @@ import { MasaCorridor } from './MasaCorridor';
 import { MiqatCompass } from './MiqatCompass';
 import { CameraController } from './CameraController';
 import { useUmrahStore } from '@/store/useUmrahStore';
+import { useLocale } from '@/lib/i18n';
+import type { LocaleDictionary } from '@/types/umrah';
+
+function isWebGLAvailable(): boolean {
+  if (typeof window === 'undefined') return true;
+  try {
+    const canvas = document.createElement('canvas');
+    return Boolean(
+      window.WebGLRenderingContext &&
+        (canvas.getContext('webgl2') || canvas.getContext('webgl'))
+    );
+  } catch {
+    return false;
+  }
+}
+
+interface WebGLErrorBoundaryProps {
+  fallback: React.ReactNode;
+  children: React.ReactNode;
+}
+
+interface WebGLErrorBoundaryState {
+  hasError: boolean;
+}
+
+class WebGLErrorBoundary extends Component<
+  WebGLErrorBoundaryProps,
+  WebGLErrorBoundaryState
+> {
+  constructor(props: WebGLErrorBoundaryProps) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError(): WebGLErrorBoundaryState {
+    return { hasError: true };
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return this.props.fallback;
+    }
+    return this.props.children;
+  }
+}
+
+function WebGLFallbackView({
+  isDaylight,
+  locale,
+}: {
+  isDaylight: boolean;
+  locale: LocaleDictionary;
+}) {
+  return (
+    <div
+      className={`fixed inset-0 z-0 flex flex-col items-center justify-center px-6 text-center ${
+        isDaylight
+          ? 'bg-gradient-to-b from-[#f4ede0] via-[#eadec8] to-[#dfd0b4] text-stone-900'
+          : 'bg-gradient-to-b from-[#051512] via-[#09241e] to-[#030e0c] text-amber-50'
+      }`}
+    >
+      {/* Serene stylized Kaaba emblem */}
+      <div className="mb-5 flex h-24 w-24 items-center justify-center rounded-3xl border border-amber-400/35 bg-stone-950/90 shadow-2xl">
+        <div className="relative h-14 w-14 rounded-md bg-stone-950 ring-1 ring-amber-400/50">
+          <div className="absolute inset-x-0 top-3 h-2.5 bg-gradient-to-r from-amber-600 via-amber-300 to-amber-600" />
+          <div className="absolute right-2.5 bottom-1.5 h-5 w-3 rounded-t-sm bg-amber-400" />
+        </div>
+      </div>
+      <h3 className="text-sm font-bold opacity-90">
+        {locale.ui.webglFallbackTitle}
+      </h3>
+      <p className="mt-1.5 max-w-sm text-xs leading-relaxed opacity-70">
+        {locale.ui.webglFallbackDesc}
+      </p>
+    </div>
+  );
+}
 
 function GoldenParticles({
   enabled,
@@ -42,10 +119,7 @@ function GoldenParticles({
   return (
     <points ref={pointsRef}>
       <bufferGeometry>
-        <bufferAttribute
-          attach="attributes-position"
-          args={[positions, 3]}
-        />
+        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
       <pointsMaterial
         size={0.08}
@@ -60,16 +134,16 @@ function GoldenParticles({
 
 interface HaramSceneContentProps {
   isDaylight: boolean;
+  locale: LocaleDictionary;
 }
 
-function HaramSceneContent({ isDaylight }: HaramSceneContentProps) {
+function HaramSceneContent({ isDaylight, locale }: HaramSceneContentProps) {
   const currentStage = useUmrahStore((s) => s.currentStage);
   const tawafLap = useUmrahStore((s) => s.tawafLap);
   const tawafCompleted = useUmrahStore((s) => s.tawafCompleted);
   const saiLap = useUmrahStore((s) => s.saiLap);
   const saiCompleted = useUmrahStore((s) => s.saiCompleted);
   const gender = useUmrahStore((s) => s.gender);
-  const language = useUmrahStore((s) => s.language);
   const performanceMode = useUmrahStore((s) => s.performanceMode);
   const inspectMode = useUmrahStore((s) => s.inspectMode);
 
@@ -105,7 +179,12 @@ function HaramSceneContent({ isDaylight }: HaramSceneContentProps) {
       />
 
       {currentStage === 'tahallul' && (
-        <pointLight position={[0, 4.5, 0]} color="#fbbf24" intensity={2.6} distance={12} />
+        <pointLight
+          position={[0, 4.5, 0]}
+          color="#fbbf24"
+          intensity={2.6}
+          distance={12}
+        />
       )}
 
       <KaabaComplex
@@ -113,7 +192,7 @@ function HaramSceneContent({ isDaylight }: HaramSceneContentProps) {
         currentStage={currentStage}
         tawafLap={tawafLap}
         tawafCompleted={tawafCompleted}
-        language={language}
+        locale={locale}
         performanceMode={performanceMode}
         isDaylight={isDaylight}
       />
@@ -124,13 +203,13 @@ function HaramSceneContent({ isDaylight }: HaramSceneContentProps) {
         saiLap={saiLap}
         saiCompleted={saiCompleted}
         gender={gender}
-        language={language}
+        locale={locale}
         isDaylight={isDaylight}
       />
 
       <MiqatCompass
         currentStage={currentStage}
-        language={language}
+        locale={locale}
         isDaylight={isDaylight}
       />
 
@@ -149,20 +228,50 @@ function HaramSceneContent({ isDaylight }: HaramSceneContentProps) {
 
 export function HaramScene({ isDaylight }: { isDaylight: boolean }) {
   const performanceMode = useUmrahStore((s) => s.performanceMode);
+  const { locale } = useLocale();
+  const [webglLost, setWebglLost] = useState(false);
+  const [webglSupported] = useState(() => isWebGLAvailable());
+
+  const fallbackNode = (
+    <WebGLFallbackView isDaylight={isDaylight} locale={locale} />
+  );
+
+  if (!webglSupported || webglLost) {
+    return fallbackNode;
+  }
 
   return (
-    <div className="fixed inset-0 z-0 h-full w-full">
-      <Canvas
-        shadows={performanceMode === 'high'}
-        dpr={performanceMode === 'high' ? [1, 2] : [1, 1]}
-        camera={{ position: [5.4, 3.6, 5.4], fov: 46, near: 0.1, far: 100 }}
-        gl={{
-          antialias: performanceMode === 'high',
-          powerPreference: performanceMode === 'high' ? 'high-performance' : 'low-power',
-        }}
-      >
-        <HaramSceneContent isDaylight={isDaylight} />
-      </Canvas>
-    </div>
+    <WebGLErrorBoundary fallback={fallbackNode}>
+      <div className="fixed inset-0 z-0 h-full w-full">
+        <Canvas
+          shadows={performanceMode === 'high'}
+          dpr={performanceMode === 'high' ? [1, 2] : [1, 1]}
+          camera={{ position: [5.4, 3.6, 5.4], fov: 46, near: 0.1, far: 100 }}
+          gl={{
+            antialias: performanceMode === 'high',
+            powerPreference:
+              performanceMode === 'high' ? 'high-performance' : 'low-power',
+          }}
+          onCreated={({ gl }) => {
+            const canvasEl = gl.domElement;
+            const handleLost = (e: Event) => {
+              e.preventDefault();
+              setWebglLost(true);
+            };
+            const handleRestored = () => {
+              setWebglLost(false);
+            };
+            canvasEl.addEventListener('webglcontextlost', handleLost, false);
+            canvasEl.addEventListener(
+              'webglcontextrestored',
+              handleRestored,
+              false
+            );
+          }}
+        >
+          <HaramSceneContent isDaylight={isDaylight} locale={locale} />
+        </Canvas>
+      </div>
+    </WebGLErrorBoundary>
   );
 }

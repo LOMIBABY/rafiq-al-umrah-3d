@@ -3,7 +3,7 @@
 import React, { useEffect, useState, useSyncExternalStore } from 'react';
 import dynamic from 'next/dynamic';
 import { useUmrahStore } from '@/store/useUmrahStore';
-import { getDirection, getMakkahTimeInfo } from '@/lib/i18n';
+import { getMakkahTimeInfo, useLocale } from '@/lib/i18n';
 import { AudioPlayer } from '@/components/audio/AudioPlayer';
 import { WelcomeScreen } from '@/components/ui/WelcomeScreen';
 import { TopHud } from '@/components/ui/TopHud';
@@ -24,7 +24,7 @@ const HaramScene = dynamic(
 const emptySubscribe = () => () => {};
 
 export function UmrahApp() {
-  const language = useUmrahStore((s) => s.language);
+  const { language, dir } = useLocale();
   const currentStage = useUmrahStore((s) => s.currentStage);
   const themeMode = useUmrahStore((s) => s.themeMode);
 
@@ -55,8 +55,8 @@ export function UmrahApp() {
   useEffect(() => {
     if (!mounted) return;
     document.documentElement.lang = language;
-    document.documentElement.dir = getDirection(language);
-  }, [language, mounted]);
+    document.documentElement.dir = dir;
+  }, [language, dir, mounted]);
 
   const isDaylight =
     themeMode === 'day'
@@ -83,7 +83,7 @@ export function UmrahApp() {
 
   return (
     <main
-      dir={getDirection(language)}
+      dir={dir}
       className={`relative min-h-screen w-full overflow-hidden select-none ${
         isDaylight ? 'bg-[#f4ede0] text-stone-900' : 'bg-[#051512] text-amber-50'
       }`}

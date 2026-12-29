@@ -1,0 +1,202 @@
+{
+  "ui": {
+    "appName": "Rafiq Al-Umrah 3D",
+    "appTagline": "Pendamping Umrah 3D interaktif sesuai Sunnah Nabi yang shahih",
+    "startUmrah": "Mulai Umrah",
+    "resumeSession": "Lanjutkan Sesi Umrah Anda",
+    "chooseLanguage": "Pilih Bahasa",
+    "genderLabel": "Sesuaikan Panduan Fiqih",
+    "brother": "Jemaah Pria",
+    "sister": "Jemaah Wanita",
+    "makkahTime": "Waktu Makkah",
+    "themeAuto": "Otomatis",
+    "themeNight": "Malam",
+    "themeDay": "Siang",
+    "batterySaver": "Hemat Baterai Haram",
+    "highVisuals": "Visual 3D Tinggi",
+    "inspect3D": "Inspeksi 3D",
+    "previousStep": "Sebelumnya",
+    "nextStep": "Tahap Berikutnya",
+    "lapCompletedTap": "Putaran Selesai",
+    "doubtButton": "Periksa Jumlah Putaran",
+    "ihramProhibitionsBtn": "Larangan Ihram",
+    "companionBtn": "Pendamping & Offline",
+    "downloadOfflineAudio": "Unduh Semua Audio untuk Mode Offline",
+    "offlineReady": "Siap Offline di Masjidil Haram",
+    "downloading": "Mengunduh...",
+    "minimizePanel": "Lihat Adegan 3D Penuh",
+    "expandPanel": "Tampilkan Panduan",
+    "rulingRukn": "Rukun",
+    "rulingWajib": "Wajib",
+    "rulingSunnah": "Sunnah Shahih",
+    "playAudio": "Dengarkan",
+    "pauseAudio": "Jeda",
+    "loopLabel": "Ulangi",
+    "resetUmrah": "Mulai Umrah Baru",
+    "shareCompletion": "Bagikan Penyelesaian",
+    "taqabbalAllah": "Semoga Allah menerima Umrah Anda dan mengampuni dosa Anda",
+    "greenLightsToggle": "Berada di Zona Lampu Hijau",
+    "hydrationAlert": "Pengingat Hidrasi: Minumlah air secara berkala agar tetap segar.",
+    "audioModeSpeechFallback": "Suara Otomatis",
+    "tabAudioPwa": "Audio & Offline",
+    "tabProhibitions": "Larangan Ihram",
+    "tabHaramTips": "Tips di Haram",
+    "volumeLabel": "Volume",
+    "speedLabel": "Kecepatan",
+    "autoPlayLabel": "Putar otomatis tiap tahap",
+    "audioFilesHeading": "Berkas MP3 /public/audio/ (dengan cadangan suara):",
+    "capacitorHeading": "Paket Aplikasi Native Capacitor iOS / Android",
+    "minutesUnit": "mnt",
+    "webglFallbackTitle": "Mode Panduan (Tampilan 3D Tidak Tersedia)",
+    "webglFallbackDesc": "Rendering 3D tidak tersedia di browser ini, namun semua penghitung, doa, dan audio tetap berfungsi penuh."
+  },
+  "stages": {
+    "welcome": {
+      "title": "Rafiq Al-Umrah 3D",
+      "subtitle": "Baitullah Al-Haram",
+      "summary": "Persiapkan perjalanan Umrah Anda langkah demi langkah",
+      "landmarkLabel": "Ka’bah Suci"
+    },
+    "ihram": {
+      "title": "1. Ihram & Miqat",
+      "subtitle": "Niat Umrah & Talbiyah",
+      "summary": "Mandi (Ghusl), memakai wewangian di badan, mengenakan kain Ihram, dan berniat di Miqat.",
+      "landmarkLabel": "Kompas Miqat ke Makkah"
+    },
+    "masjid": {
+      "title": "2. Memasuki Masjidil Haram",
+      "subtitle": "Ketenangan & Doa Masuk Masjid",
+      "summary": "Masuk dengan kaki kanan terlebih dahulu dengan tenang dan membaca doa masuk masjid.",
+      "landmarkLabel": "Pelataran Mataf & Ka’bah"
+    },
+    "tawaf": {
+      "title": "3. Tawaf (7 Putaran)",
+      "subtitle": "7 putaran berlawanan arah jarum jam dari Hajar Aswad",
+      "summary": "Posisikan Ka’bah di sebelah kiri dan berjalanlah di luar Hijr Ismail selama 7 putaran.",
+      "landmarkLabel": "Hajar Aswad • Rukun Yamani • Hijr Ismail"
+    },
+    "maqam": {
+      "title": "4. Maqam Ibrahim & Air Zamzam",
+      "subtitle": "Shalat 2 rakaat setelah Tawaf & minum air Zamzam",
+      "summary": "Shalat 2 rakaat di belakang Maqam Ibrahim (Al-Kafirun & Al-Ikhlas), lalu minum Zamzam.",
+      "landmarkLabel": "Maqam Ibrahim"
+    },
+    "sai": {
+      "title": "5. Sa’i: Shafa & Marwah (7 Putaran)",
+      "subtitle": "Mulai dari Bukit Shafa dan berakhir di Bukit Marwah",
+      "summary": "Dari Shafa ke Marwah dihitung 1, kembali ke Shafa dihitung 2, berakhir di Marwah pada putaran ke-7.",
+      "landmarkLabel": "Mas’a • Shafa • Lampu Hijau • Marwah"
+    },
+    "tahallul": {
+      "title": "6. Tahallul (Mencukur / Memotong Rambut)",
+      "subtitle": "Menyempurnakan rangkaian ibadah Umrah",
+      "summary": "Pria mencukur habis atau memendekkan seluruh rambut; wanita memotong sepanjang ruas jari.",
+      "landmarkLabel": "Umrah Selesai"
+    }
+  },
+  "landmarks": {
+    "blackStone": "Hajar Aswad (Mulai / Akhir)",
+    "yemeniCorner": "Rukun Yamani",
+    "hijrIsmail": "Hijr Ismail (Berjalan di Luar)",
+    "maqamIbrahim": "Maqam Ibrahim",
+    "zamzam": "Air Zamzam",
+    "safa": "Bukit Shafa (Mulai)",
+    "marwa": "Bukit Marwah (Akhir)",
+    "greenZone": "Zona Lampu Hijau",
+    "compassToMakkah": "Arah ke Makkah"
+  },
+  "saiDirection": {
+    "safaToMarwa": "Putaran {n}: Shafa → Marwah",
+    "marwaToSafa": "Putaran {n}: Marwah → Shafa"
+  },
+  "content": {
+    "ihramChecklist": {
+      "ghusl": "Mandi (Ghusl) sebelum Ihram (Sunnah)",
+      "perfume": "Memakai wewangian di badan saja, bukan di kain Ihram (pria)",
+      "attire": "Memakai Izar & Rida (pria) / pakaian syar’i tanpa cadar & sarung tangan (wanita)",
+      "intention": "Niat di Miqat: “Labbayka Allahumma Umrah”"
+    },
+    "talbiyah": {
+      "translation": "Aku memenuhi panggilan-Mu ya Allah untuk Umrah. Tiada sekutu bagi-Mu. Segala puji, nikmat, dan kerajaan hanya milik-Mu.",
+      "source": "Shahih Al-Bukhari (1549) • Shahih Muslim (1184)",
+      "gradeBadge": "Muttafaqun Alaih"
+    },
+    "ghuslCitation": {
+      "translation": "Mandi dan memakai wewangian sebelum niat Ihram adalah Sunnah yang shahih.",
+      "source": "Shahih Al-Bukhari (271) • Shahih Muslim (1189)",
+      "gradeBadge": "Shahih"
+    },
+    "enterMasjidDua": {
+      "translation": "Masuk dengan kaki kanan: “Dengan nama Allah... Ya Allah, bukakanlah bagiku pintu-pintu rahmat-Mu.”",
+      "source": "Shahih Muslim (713) • Shahih Al-Bukhari (168)",
+      "gradeBadge": "Shahih"
+    },
+    "yemeniToBlackStoneDua": {
+      "translation": "“Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, serta lindungilah kami dari azab neraka.” (QS Al-Baqarah: 201)",
+      "source": "Al-Qur’an (2:201) • Sunnah di antara dua rukun",
+      "gradeBadge": "Al-Qur’an & Sunnah"
+    },
+    "tawafAlerts": {
+      "ramlIdtibaMale": "Sunnah untuk Pria (Putaran 1–3): Idhtiba’ (buka bahu kanan) & Raml (jalan cepat langkah pendek).",
+      "normalPaceAlert": "Putaran 4–7: Berjalan dengan tenang dan wajar sambil berdzikir dan berdoa.",
+      "hijrIsmailReminder": "Penting: Hijr Ismail adalah bagian dari Ka’bah; wajib berjalan di luar dindingnya (Bukhari 1584).",
+      "noFixedDuaNote": "Catatan Sunnah: Tidak ada doa khusus yang ditetapkan untuk tiap putaran. Berdoalah dengan khusyuk sesuai hajat Anda.",
+      "doubtRule": "Prinsip Keyakinan: Jika ragu antara 3 atau 4 putaran, ambil yang paling yakin (angka terkecil: 3) lalu lanjutkan (Muslim 571)."
+    },
+    "maqamAndZamzam": {
+      "surahRef": "QS Al-Baqarah (2:125) • Shahih Muslim (1218)",
+      "prayerNote": "Shalat 2 rakaat di belakang Maqam Ibrahim (boleh agak jauh agar tidak berdesakan): Al-Kafirun dan Al-Ikhlas.",
+      "zamzamHadith": {
+        "translation": "“Sesungguhnya air Zamzam itu diberkahi dan merupakan makanan yang mengenyangkan.” (Muslim 2473). Nabi ﷺ meminumnya setelah Tawaf (Bukhari 1635).",
+        "source": "Shahih Muslim (2473) • Shahih Al-Bukhari (1635)",
+        "gradeBadge": "Shahih"
+      }
+    },
+    "saiContent": {
+      "safaDua": {
+        "translation": "Di Shafa & Marwah: Menghadap Kiblat, bertakbir 3 kali, baca dzikir ini lalu berdoa (ulang 3 kali).",
+        "source": "Shahih Muslim (1218) • Hadits Jabir bin Abdillah",
+        "gradeBadge": "Shahih Muslim"
+      },
+      "greenLightsMaleAlert": "Zona Lampu Hijau: Sunnah bagi pria untuk berlari-lari kecil di antara dua tanda lampu hijau.",
+      "greenLightsFemaleAlert": "Zona Lampu Hijau: Wanita berjalan dengan langkah normal seperti biasa (tidak berlari)."
+    },
+    "tahallulContent": {
+      "citation": {
+        "translation": "Nabi ﷺ mendoakan ampunan 3 kali bagi yang mencukur habis (Halq) dan 1 kali bagi yang memendekkan (Taqshir). Wanita cukup memotong seujung jari.",
+        "source": "Shahih Al-Bukhari (1727) • Shahih Muslim (1301)",
+        "gradeBadge": "Muttafaqun Alaih"
+      }
+    },
+    "ihramProhibitions": [
+      "Mencukur rambut atau memotong kuku.",
+      "Memakai wewangian setelah berniat Ihram.",
+      "Pria mengenakan pakaian berjahit yang membentuk tubuh.",
+      "Pria menutup kepala; wanita memakai cadar atau sarung tangan.",
+      "Hubungan suami istri, akad nikah, pertengkaran, dan kefasikan.",
+      "Berburu hewan darat atau merusak pepohonan Tanah Haram."
+    ],
+    "emergencyTips": [
+      {
+        "title": "Barang Hilang & Titik Kumpul",
+        "body": "Catat nomor pintu masuk Anda (mis. Pintu 79). Kantor barang hilang tersedia di sekitar pelataran luar."
+      },
+      {
+        "title": "Kursi Roda & Skuter Listrik",
+        "body": "Kursi roda dan skuter listrik resmi tersedia di lantai atas khusus untuk lansia dan penyandang disabilitas."
+      },
+      {
+        "title": "Hidrasi & Keselamatan Kerumunan",
+        "body": "Minum air setiap 2 putaran. Jangan berdesakan demi menyentuh Hajar Aswad; cukup beri isyarat dari jauh sambil bertakbir (Bukhari 1612)."
+      }
+    ]
+  },
+  "audioTracks": {
+    "talbiyah": "Talbiyah Nabi",
+    "enter_masjid": "Doa Masuk Masjidil Haram",
+    "yemeni_dua": "Doa Rukun Yamani",
+    "maqam_ibrahim": "Ayat Maqam Ibrahim",
+    "safa_marwa": "Ayat & Dzikir Shafa Marwah",
+    "lap_chime": "Nada Selesai Putaran"
+  }
+}

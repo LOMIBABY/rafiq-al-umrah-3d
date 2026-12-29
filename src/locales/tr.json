@@ -1,0 +1,202 @@
+{
+  "ui": {
+    "appName": "Rafiq Al-Umrah 3D",
+    "appTagline": "Sahih Sünnet-i Nebeviye uygun adım adım interaktif 3D Umre rehberi",
+    "startUmrah": "Umreye Başla",
+    "resumeSession": "Kaldığınız Yerden Devam Edin",
+    "chooseLanguage": "Dil Seçin",
+    "genderLabel": "Fıkhî Hükümleri Kişiselleştir",
+    "brother": "Erkek Umreci",
+    "sister": "Kadın Umreci",
+    "makkahTime": "Mekke Saati",
+    "themeAuto": "Oto",
+    "themeNight": "Gece",
+    "themeDay": "Gündüz",
+    "batterySaver": "Pil Tasarrufu Modu",
+    "highVisuals": "Yüksek 3D Kalite",
+    "inspect3D": "3D İnceleme",
+    "previousStep": "Önceki",
+    "nextStep": "Sonraki Aşama",
+    "lapCompletedTap": "Şavt Tamamlandı",
+    "doubtButton": "Şavt Sayısını Doğrula",
+    "ihramProhibitionsBtn": "İhram Yasakları",
+    "companionBtn": "Rehber & Çevrimdışı",
+    "downloadOfflineAudio": "Çevrimdışı Kullanım İçin Tüm Sesleri İndir",
+    "offlineReady": "Mescid-i Haram’da Çevrimdışı Kullanıma Hazır",
+    "downloading": "İndiriliyor...",
+    "minimizePanel": "Tam 3D Görünüm",
+    "expandPanel": "Rehberi Göster",
+    "rulingRukn": "Rükün",
+    "rulingWajib": "Vacip",
+    "rulingSunnah": "Sünnet-i Seniyye",
+    "playAudio": "Dinle",
+    "pauseAudio": "Duraklat",
+    "loopLabel": "Tekrar",
+    "resetUmrah": "Yeni Umre Başlat",
+    "shareCompletion": "Tamamlamayı Paylaş",
+    "taqabbalAllah": "Allah Umrenizi kabul etsin ve günahlarınızı bağışlasın",
+    "greenLightsToggle": "Yeşil Işıklar Bölgesindeyim",
+    "hydrationAlert": "Su İçme Hatırlatması: Tavaf sırasında düzenli olarak su için.",
+    "audioModeSpeechFallback": "Sesli Okuma Modu",
+    "tabAudioPwa": "Ses & Çevrimdışı",
+    "tabProhibitions": "İhram Yasakları",
+    "tabHaramTips": "Harem İpuçları",
+    "volumeLabel": "Ses",
+    "speedLabel": "Hız",
+    "autoPlayLabel": "Her aşamada otomatik dua",
+    "audioFilesHeading": "/public/audio/ MP3 Dosyaları (sesli okuma destekli):",
+    "capacitorHeading": "Capacitor iOS / Android Paketleme",
+    "minutesUnit": "dk",
+    "webglFallbackTitle": "Rehber Modu (3D Görünüm Kullanılamıyor)",
+    "webglFallbackDesc": "Bu tarayıcıda 3D görünüm kullanılamıyor; ancak tüm sayaçlar, dualar ve sesli rehberlik eksiksiz çalışmaktadır."
+  },
+  "stages": {
+    "welcome": {
+      "title": "Rafiq Al-Umrah 3D",
+      "subtitle": "Beytullah",
+      "summary": "Umre yolculuğunuza adım adım manevi hazırlık yapın",
+      "landmarkLabel": "Kâbe-i Muazzama"
+    },
+    "ihram": {
+      "title": "1. İhram ve Mikat",
+      "subtitle": "Umre Niyeti ve Telbiye",
+      "summary": "Gusül abdesti alın, bedene koku sürün, ihram giyin ve Mikat sınırında niyet edin.",
+      "landmarkLabel": "Mekke Yönü Mikat Pusulası"
+    },
+    "masjid": {
+      "title": "2. Mescid-i Haram’a Giriş",
+      "subtitle": "Huşu ve Mescide Giriş Duası",
+      "summary": "Sağ ayakla huzur içinde girin ve mescide giriş duasını okuyun.",
+      "landmarkLabel": "Mataf Alanı ve Kâbe"
+    },
+    "tawaf": {
+      "title": "3. Tavaf (7 Şavt)",
+      "subtitle": "Hacer-ül Esved’den başlayarak saat yönünün tersine 7 şavt",
+      "summary": "Kâbe’yi solunuza alın ve Hicr-i İsmail’in dışından 7 tam şavt yapın.",
+      "landmarkLabel": "Hacer-ül Esved • Rükn-i Yemani • Hicr-i İsmail"
+    },
+    "maqam": {
+      "title": "4. Makam-ı İbrahim ve Zemzem",
+      "subtitle": "Tavaf namazı (2 rekât) ve Zemzem suyu içmek",
+      "summary": "Makam-ı İbrahim arkasında 2 rekât namaz (Kâfirûn & İhlâs) kılın, ardından Zemzem için.",
+      "landmarkLabel": "Makam-ı İbrahim"
+    },
+    "sai": {
+      "title": "5. Sa’y: Safa ve Merve (7 Şavt)",
+      "subtitle": "Safa’dan başlayıp Merve’de tamamlama",
+      "summary": "Safa’dan Merve’ye 1. şavt, Merve’den Safa’ya 2. şavt sayılır ve 7. şavt Merve’de biter.",
+      "landmarkLabel": "Mes’â • Safa • Yeşil Işıklar • Merve"
+    },
+    "tahallul": {
+      "title": "6. Tıraş ve İhramdan Çıkış (Tehallül)",
+      "subtitle": "Umre ibadetinin tamamlanması",
+      "summary": "Erkekler saçın tamamını tıraş eder veya kısaltır; kadınlar parmak ucu kadar keser.",
+      "landmarkLabel": "Umre Tamamlandı"
+    }
+  },
+  "landmarks": {
+    "blackStone": "Hacer-ül Esved (Başlangıç / Bitiş)",
+    "yemeniCorner": "Rükn-i Yemani",
+    "hijrIsmail": "Hicr-i İsmail (Dışından Yürüyün)",
+    "maqamIbrahim": "Makam-ı İbrahim",
+    "zamzam": "Zemzem Suyu",
+    "safa": "Safa Tepesi (Başlangıç)",
+    "marwa": "Merve Tepesi (Bitiş)",
+    "greenZone": "Yeşil Işıklar Bölgesi",
+    "compassToMakkah": "Mekke Yönü"
+  },
+  "saiDirection": {
+    "safaToMarwa": "{n}. Şavt: Safa → Merve",
+    "marwaToSafa": "{n}. Şavt: Merve → Safa"
+  },
+  "content": {
+    "ihramChecklist": {
+      "ghusl": "İhramdan önce gusül abdesti almak (Sünnet)",
+      "perfume": "Sadece bedene koku sürmek, ihram bezine değil (erkekler)",
+      "attire": "Erkekler için izar ve rida / kadınlar için peçe ve eldivensiz tesettür kıyafeti",
+      "intention": "Mikat’ta niyet: “Lebbeyk Allahümme Umreten”"
+    },
+    "talbiyah": {
+      "translation": "Lebbeyk Allahümme Lebbeyk! Senin ortağın yoktur. Hamd, nimet ve mülk yalnız Senindir.",
+      "source": "Sahih-i Buhârî (1549) • Sahih-i Müslim (1184)",
+      "gradeBadge": "Müttefekun Aleyh"
+    },
+    "ghuslCitation": {
+      "translation": "İhram niyetinden önce gusül ve koku sürmek sahih Sünnet ile sabittir.",
+      "source": "Sahih-i Buhârî (271) • Sahih-i Müslim (1189)",
+      "gradeBadge": "Sahih"
+    },
+    "enterMasjidDua": {
+      "translation": "Sağ ayakla girin: “Allah’ın adıyla... Allah’ım bana rahmet kapılarını aç.”",
+      "source": "Sahih-i Müslim (713) • Sahih-i Buhârî (168)",
+      "gradeBadge": "Sahih"
+    },
+    "yemeniToBlackStoneDua": {
+      "translation": "“Rabbimiz! Bize dünyada da iyilik ver, ahirette de iyilik ver ve bizi ateş azabından koru.” (Bakara 201)",
+      "source": "Kur’an-ı Kerim (Bakara 201) • İki rükün arası sünnet dua",
+      "gradeBadge": "Kur’an & Sünnet"
+    },
+    "tawafAlerts": {
+      "ramlIdtibaMale": "Erkekler için Sünnet (1-3. Şavt): Iztıba (sağ omuzu açmak) ve Remel (hızlı ve kısa adımlarla yürümek).",
+      "normalPaceAlert": "4–7. Şavtlar: Normal ve sakin adımlarla dua ve zikir halinde yürüyün.",
+      "hijrIsmailReminder": "Önemli Hüküm: Hicr-i İsmail Kâbe’nin içindedir; mutlaka dışından tavaf edin (Buhârî 1584).",
+      "noFixedDuaNote": "Sahih Sünnet Notu: Her şavt için sabitlenmiş özel bir dua yoktur; gönlünüzden geldiği gibi samimiyetle dua ve zikir yapın.",
+      "doubtRule": "Şüphe Durumu Kuralı: 3 mü 4 mü diye tereddüt ederseniz az olan kesin sayıyı (3) esas alıp tamamlayın (Müslim 571)."
+    },
+    "maqamAndZamzam": {
+      "surahRef": "Bakara Suresi (125) • Sahih-i Müslim (1218)",
+      "prayerNote": "Makam-ı İbrahim arkasında (kalabalıktan uzak uygun bir yerde) 2 rekât kılın: Kâfirûn ve İhlâs sureleriyle.",
+      "zamzamHadith": {
+        "translation": "“Şüphesiz o mübarektir, doyurucu bir gıdadır.” (Müslim 2473). Peygamberimiz ﷺ tavaftan sonra Zemzem içmiştir (Buhârî 1635).",
+        "source": "Sahih-i Müslim (2473) • Sahih-i Buhârî (1635)",
+        "gradeBadge": "Sahih"
+      }
+    },
+    "saiContent": {
+      "safaDua": {
+        "translation": "Safa ve Merve’de: Kıbleye dönün, 3 kez tekbir getirin, bu zikri okuyup 3 kez dua edin.",
+        "source": "Sahih-i Müslim (1218) • Câbir b. Abdullah hadisi",
+        "gradeBadge": "Sahih-i Müslim"
+      },
+      "greenLightsMaleAlert": "Yeşil Işıklar Bölgesi: Erkekler için iki yeşil işaret arasında hafifçe koşmak (hervele) sünnettir.",
+      "greenLightsFemaleAlert": "Yeşil Işıklar Bölgesi: Kadınlar her zamanki normal adımlarıyla yürürler."
+    },
+    "tahallulContent": {
+      "citation": {
+        "translation": "Peygamberimiz ﷺ saçını kazıtanlar (Halk) için 3 kez, kısaltanlar (Taksir) için 1 kez dua etti. Kadınlar parmak ucu kadar keser.",
+        "source": "Sahih-i Buhârî (1727) • Sahih-i Müslim (1301)",
+        "gradeBadge": "Müttefekun Aleyh"
+      }
+    },
+    "ihramProhibitions": [
+      "Saç, kıl koparmak veya tırnak kesmek.",
+      "İhrama girdikten sonra koku sürmek.",
+      "Erkeklerin dikişli elbise (gömlek, pantolon, çorap) giymesi.",
+      "Erkeklerin başını örtmesi; kadınların peçe veya eldiven takması.",
+      "Cinsel ilişki, nikah akdi, tartışma ve kötü söz.",
+      "Kara avı avlamak veya Harem bölgesinin ağaçlarına zarar vermek."
+    ],
+    "emergencyTips": [
+      {
+        "title": "Kayıp Eşya ve Buluşma Noktaları",
+        "body": "Girdiğiniz kapı numarasını (ör. 79) not alın. Kayıp eşya büroları dış avlularda yer almaktadır."
+      },
+      {
+        "title": "Tekerlekli Sandalye ve Elektrikli Araçlar",
+        "body": "Yaşlılar ve engelliler için üst katlarda resmi tekerlekli sandalye ve elektrikli araç pistleri mevcuttur."
+      },
+      {
+        "title": "Su Tüketimi ve Kalabalık Güvenliği",
+        "body": "Her 2 şavtta bir su için. Hacer-ül Esved’e dokunmak için kalabalığı itmeyin; uzaktan selamlayıp tekbir getirmek sünnettir (Buhârî 1612)."
+      }
+    ]
+  },
+  "audioTracks": {
+    "talbiyah": "Telbiye Duası",
+    "enter_masjid": "Mescide Giriş Duası",
+    "yemeni_dua": "Rükn-i Yemani Duası",
+    "maqam_ibrahim": "Makam-ı İbrahim Ayeti",
+    "safa_marwa": "Safa ve Merve Ayeti & Zikri",
+    "lap_chime": "Şavt Tamamlama Sesi"
+  }
+}

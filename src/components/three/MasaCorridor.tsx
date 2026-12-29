@@ -5,8 +5,7 @@ import { useFrame } from '@react-three/fiber';
 import { Html } from '@react-three/drei';
 import * as THREE from 'three';
 import type { HaramTextures } from './proceduralTextures';
-import type { LanguageCode, PilgrimGender, UmrahStageId } from '@/types/umrah';
-import { t } from '@/lib/i18n';
+import type { LocaleDictionary, PilgrimGender, UmrahStageId } from '@/types/umrah';
 
 interface MasaCorridorProps {
   textures: HaramTextures;
@@ -14,36 +13,9 @@ interface MasaCorridorProps {
   saiLap: number;
   saiCompleted: boolean;
   gender: PilgrimGender;
-  language: LanguageCode;
+  locale: LocaleDictionary;
   isDaylight: boolean;
 }
-
-const LABELS = {
-  safa: {
-    ar: 'جبل الصفا (البداية)',
-    en: 'Mount Safa (Start)',
-    fr: 'Mont Safa (Départ)',
-    ur: 'کوہِ صفا (آغاز)',
-    id: 'Bukit Shafa (Mulai)',
-    tr: 'Safa Tepesi (Başlangıç)',
-  },
-  marwa: {
-    ar: 'جبل المروة (النهاية)',
-    en: 'Mount Marwa (End)',
-    fr: 'Mont Marwa (Fin)',
-    ur: 'کوہِ مروہ (اختتام)',
-    id: 'Bukit Marwah (Akhir)',
-    tr: 'Merve Tepesi (Bitiş)',
-  },
-  greenZone: {
-    ar: 'الميلان الأخضران',
-    en: 'Green Lights Zone',
-    fr: 'Zone des lumières vertes',
-    ur: 'سبز بتیوں کا مقام',
-    id: 'Zona Lampu Hijau',
-    tr: 'Yeşil Işıklar Bölgesi',
-  },
-};
 
 export function MasaCorridor({
   textures,
@@ -51,7 +23,7 @@ export function MasaCorridor({
   saiLap,
   saiCompleted,
   gender,
-  language,
+  locale,
   isDaylight,
 }: MasaCorridorProps) {
   const walkerRef = useRef<THREE.Group>(null);
@@ -118,7 +90,7 @@ export function MasaCorridor({
                   : 'border-white/25 bg-stone-900/80 text-stone-200'
               }`}
             >
-              {t(LABELS.safa, language)}
+              {locale.landmarks.safa}
             </div>
           </Html>
         )}
@@ -143,7 +115,7 @@ export function MasaCorridor({
                   : 'border-white/25 bg-stone-900/80 text-stone-200'
               }`}
             >
-              {t(LABELS.marwa, language)}
+              {locale.landmarks.marwa}
             </div>
           </Html>
         )}
@@ -171,13 +143,11 @@ export function MasaCorridor({
 
       {/* Green Lights Zone (Al-Milayn Al-Akhdarayn) in the middle (z = -2.4 to +2.4) */}
       <group position={[13.5, 0, 0]}>
-        {/* Emerald Floor Strip */}
         <mesh position={[0, 0.04, 0]}>
           <boxGeometry args={[4.1, 0.02, 4.8]} />
           <meshBasicMaterial color="#10b981" transparent opacity={0.22} />
         </mesh>
 
-        {/* Two Overhead Green Light Arches */}
         {[-2.4, 2.4].map((archZ) => (
           <group key={archZ} position={[0, 2.75, archZ]}>
             <mesh>
@@ -195,7 +165,7 @@ export function MasaCorridor({
         {currentStage === 'sai' && (
           <Html position={[0, 3.2, 0]} center distanceFactor={11}>
             <div className="pointer-events-none whitespace-nowrap rounded-full border border-emerald-400/60 bg-emerald-950/90 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-200 shadow backdrop-blur">
-              {t(LABELS.greenZone, language)}
+              {locale.landmarks.greenZone}
             </div>
           </Html>
         )}

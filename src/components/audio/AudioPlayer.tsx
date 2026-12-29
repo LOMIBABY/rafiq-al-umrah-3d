@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { AUDIO_TRACKS, STAGES } from '@/data/umrahContent';
+import { AUDIO_TRACK_ASSETS, STAGE_META } from '@/data/authenticTexts';
 import { useAudioStore } from '@/store/useAudioStore';
 import { useUmrahStore } from '@/store/useUmrahStore';
 import type { AudioTrackId } from '@/types/umrah';
@@ -124,7 +124,7 @@ export function AudioPlayer() {
     prevStageRef.current = currentStage;
 
     if (!autoPlayEnabled) return;
-    const stageMeta = STAGES[currentStage];
+    const stageMeta = STAGE_META[currentStage];
     if (stageMeta?.recommendedTrack) {
       const shouldLoop = stageMeta.recommendedTrack === 'talbiyah';
       playTrack(stageMeta.recommendedTrack, shouldLoop);
@@ -139,7 +139,7 @@ export function AudioPlayer() {
     }
 
     let cancelled = false;
-    const trackMeta = AUDIO_TRACKS[currentTrack as AudioTrackId];
+    const trackMeta = AUDIO_TRACK_ASSETS[currentTrack as AudioTrackId];
     if (!trackMeta) return;
 
     const triggerSpeechFallback = () => {
@@ -206,14 +206,28 @@ export function AudioPlayer() {
     const startPlayback = async () => {
       stopAllPlayback();
 
-      // Check if local MP3 exists (or is cached in Service Worker)
-      try {
-        const res = await fetch(trackMeta.filename, { method: 'HEAD' });
-        if (!res.ok) {
-          triggerSpeechFallback();
-          return;
+      let hasLocalMp3 = false;
+      if (typeof window !== 'undefined' && 'caches' in window) {
+        try {
+          const cached = await caches.match(trackMeta.filename);
+          if (cached && cached.ok) {
+            hasLocalMp3 = true;
+          }
+        } catch {
+          // ignore cache check error
         }
-      } catch {
+      }
+
+      if (!hasLocalMp3) {
+        try {
+          const res = await fetch(trackMeta.filename, { method: 'HEAD' });
+          hasLocalMp3 = res.ok;
+        } catch {
+          hasLocalMp3 = false;
+        }
+      }
+
+      if (!hasLocalMp3) {
         triggerSpeechFallback();
         return;
       }

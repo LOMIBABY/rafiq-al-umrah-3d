@@ -11,11 +11,9 @@ import {
   Volume2,
   X,
 } from 'lucide-react';
-import { useUmrahStore } from '@/store/useUmrahStore';
 import { useAudioStore } from '@/store/useAudioStore';
-import { AUDIO_TRACKS, AUTHENTIC_CONTENT } from '@/data/umrahContent';
-import { UI_STRINGS } from '@/data/translations';
-import { t } from '@/lib/i18n';
+import { AUDIO_TRACK_ASSETS } from '@/data/authenticTexts';
+import { useLocale } from '@/lib/i18n';
 import { downloadAllAudioForOffline } from '@/lib/offlineCache';
 import type { AudioTrackId } from '@/types/umrah';
 
@@ -36,7 +34,7 @@ export function CompanionDrawer({
   onClose,
   isDaylight,
 }: CompanionDrawerProps) {
-  const language = useUmrahStore((s) => s.language);
+  const { locale } = useLocale();
 
   const volume = useAudioStore((s) => s.volume);
   const playbackRate = useAudioStore((s) => s.playbackRate);
@@ -80,7 +78,7 @@ export function CompanionDrawer({
             {/* Header */}
             <div className="flex items-center justify-between border-b border-current/10 px-5 py-4">
               <h3 className="text-base font-extrabold">
-                {t(UI_STRINGS.companionBtn, language)}
+                {locale.ui.companionBtn}
               </h3>
               <button
                 type="button"
@@ -103,7 +101,7 @@ export function CompanionDrawer({
                 }`}
               >
                 <DownloadCloud className="h-3.5 w-3.5" />
-                <span>Audio & PWA</span>
+                <span>{locale.ui.tabAudioPwa}</span>
               </button>
               <button
                 type="button"
@@ -115,7 +113,7 @@ export function CompanionDrawer({
                 }`}
               >
                 <ShieldAlert className="h-3.5 w-3.5" />
-                <span>{t(UI_STRINGS.ihramProhibitionsBtn, language)}</span>
+                <span>{locale.ui.tabProhibitions}</span>
               </button>
               <button
                 type="button"
@@ -127,7 +125,7 @@ export function CompanionDrawer({
                 }`}
               >
                 <HeartPulse className="h-3.5 w-3.5" />
-                <span>Haram Tips</span>
+                <span>{locale.ui.tabHaramTips}</span>
               </button>
             </div>
 
@@ -149,17 +147,19 @@ export function CompanionDrawer({
                     )}
                     <span>
                       {offlineCachingStatus === 'caching'
-                        ? '...'
+                        ? locale.ui.downloading
                         : offlineCachingStatus === 'ready'
-                        ? `${t(UI_STRINGS.offlineReady, language)} (${offlineCachedFiles}/6 MP3)`
-                        : t(UI_STRINGS.downloadOfflineAudio, language)}
+                        ? `${locale.ui.offlineReady} (${offlineCachedFiles}/6 MP3)`
+                        : locale.ui.downloadOfflineAudio}
                     </span>
                   </button>
 
                   {/* Volume, Rate, Auto-Play Controls */}
                   <div className="space-y-3 rounded-2xl border border-current/10 bg-black/15 p-3.5">
                     <div className="flex items-center justify-between">
-                      <span className="font-semibold">Volume</span>
+                      <span className="font-semibold">
+                        {locale.ui.volumeLabel}
+                      </span>
                       <span>{Math.round(volume * 100)}%</span>
                     </div>
                     <input
@@ -173,7 +173,9 @@ export function CompanionDrawer({
                     />
 
                     <div className="flex items-center justify-between pt-1">
-                      <span className="font-semibold">Speed</span>
+                      <span className="font-semibold">
+                        {locale.ui.speedLabel}
+                      </span>
                       <span>{playbackRate.toFixed(2)}x</span>
                     </div>
                     <input
@@ -190,7 +192,7 @@ export function CompanionDrawer({
 
                     <label className="flex cursor-pointer items-center justify-between pt-1">
                       <span className="font-semibold">
-                        Auto-trigger stage Dua
+                        {locale.ui.autoPlayLabel}
                       </span>
                       <input
                         type="checkbox"
@@ -204,12 +206,12 @@ export function CompanionDrawer({
                   {/* Exact /public/audio/ Filenames Reference */}
                   <div className="rounded-2xl border border-current/10 bg-black/15 p-3.5">
                     <p className="mb-2 font-bold text-amber-300">
-                      /public/audio/ MP3 Tracks (with TTS/Synth fallback):
+                      {locale.ui.audioFilesHeading}
                     </p>
                     <div className="space-y-1.5">
-                      {(Object.keys(AUDIO_TRACKS) as AudioTrackId[]).map(
+                      {(Object.keys(AUDIO_TRACK_ASSETS) as AudioTrackId[]).map(
                         (trackId) => {
-                          const meta = AUDIO_TRACKS[trackId];
+                          const meta = AUDIO_TRACK_ASSETS[trackId];
                           return (
                             <div
                               key={trackId}
@@ -220,7 +222,7 @@ export function CompanionDrawer({
                                   {meta.filename}
                                 </code>
                                 <div className="opacity-70">
-                                  {t(meta.title, language)}
+                                  {locale.audioTracks[trackId]}
                                 </div>
                               </div>
                               <button
@@ -243,9 +245,12 @@ export function CompanionDrawer({
                   <div className="rounded-2xl border border-current/10 bg-black/15 p-3.5 text-[11px]">
                     <div className="mb-1.5 flex items-center gap-1.5 font-bold text-emerald-300">
                       <Smartphone className="h-4 w-4" />
-                      <span>Capacitor iOS / Android Packaging</span>
+                      <span>{locale.ui.capacitorHeading}</span>
                     </div>
-                    <pre className="overflow-x-auto rounded-lg bg-black/35 p-2 font-mono text-[10px] text-amber-100">
+                    <pre
+                      dir="ltr"
+                      className="overflow-x-auto rounded-lg bg-black/35 p-2 font-mono text-[10px] text-amber-100"
+                    >
                       {`npm install @capacitor/core @capacitor/cli
 npx cap init "Rafiq Al-Umrah 3D" "com.rafiq.umrah3d"
 npx cap add android && npx cap add ios`}
@@ -256,13 +261,13 @@ npx cap add android && npx cap add ios`}
 
               {activeTab === 'prohibitions' && (
                 <div className="space-y-2.5">
-                  {AUTHENTIC_CONTENT.ihramProhibitions.map((item, idx) => (
+                  {locale.content.ihramProhibitions.map((item, idx) => (
                     <div
                       key={idx}
                       className="flex items-start gap-2.5 rounded-2xl border border-amber-400/20 bg-black/15 p-3"
                     >
                       <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
-                      <p className="leading-relaxed">{t(item, language)}</p>
+                      <p className="leading-relaxed">{item}</p>
                     </div>
                   ))}
                 </div>
@@ -270,17 +275,15 @@ npx cap add android && npx cap add ios`}
 
               {activeTab === 'emergency' && (
                 <div className="space-y-3">
-                  {AUTHENTIC_CONTENT.emergencyTips.map((tip, idx) => (
+                  {locale.content.emergencyTips.map((tip, idx) => (
                     <div
                       key={idx}
                       className="rounded-2xl border border-current/15 bg-black/15 p-3.5"
                     >
                       <h4 className="mb-1 font-bold text-amber-300">
-                        {t(tip.title, language)}
+                        {tip.title}
                       </h4>
-                      <p className="leading-relaxed opacity-85">
-                        {t(tip.body, language)}
-                      </p>
+                      <p className="leading-relaxed opacity-85">{tip.body}</p>
                     </div>
                   ))}
                 </div>

@@ -1,20 +1,23 @@
-import type { LanguageCode, LanguageOption, LocalizedText } from '@/types/umrah';
+import type { LanguageCode } from '@/types/umrah';
+import {
+  getDirectionForLanguage,
+  getRegisteredLanguages,
+} from '@/lib/i18n/localeLoader';
 
-export const LANGUAGES: LanguageOption[] = [
-  { code: 'ar', nativeName: 'العربية', englishName: 'Arabic', dir: 'rtl' },
-  { code: 'en', nativeName: 'English', englishName: 'English', dir: 'ltr' },
-  { code: 'fr', nativeName: 'Français', englishName: 'French', dir: 'ltr' },
-  { code: 'ur', nativeName: 'اردو', englishName: 'Urdu', dir: 'rtl' },
-  { code: 'id', nativeName: 'Bahasa Indonesia', englishName: 'Indonesian', dir: 'ltr' },
-  { code: 'tr', nativeName: 'Türkçe', englishName: 'Turkish', dir: 'ltr' },
-];
+export {
+  DEFAULT_LOCALE,
+  getCachedLocale,
+  getDirectionForLanguage,
+  getRegisteredLanguages,
+  loadLocaleDictionary,
+  registerLocale,
+  useLocale,
+} from '@/lib/i18n/localeLoader';
+
+export const LANGUAGES = getRegisteredLanguages();
 
 export function getDirection(lang: LanguageCode): 'rtl' | 'ltr' {
-  return lang === 'ar' || lang === 'ur' ? 'rtl' : 'ltr';
-}
-
-export function t(text: LocalizedText, lang: LanguageCode): string {
-  return text[lang] || text.ar;
+  return getDirectionForLanguage(lang);
 }
 
 export function formatLocalizedNumber(num: number, lang: LanguageCode): string {
@@ -24,7 +27,17 @@ export function formatLocalizedNumber(num: number, lang: LanguageCode): string {
   if (lang === 'ur') {
     return new Intl.NumberFormat('ur-PK').format(num);
   }
+  if (lang === 'fa') {
+    return new Intl.NumberFormat('fa-IR').format(num);
+  }
+  if (lang === 'bn') {
+    return new Intl.NumberFormat('bn-BD').format(num);
+  }
   return String(num);
+}
+
+export function formatTemplate(template: string, n: string | number): string {
+  return template.replace('{n}', String(n));
 }
 
 /**

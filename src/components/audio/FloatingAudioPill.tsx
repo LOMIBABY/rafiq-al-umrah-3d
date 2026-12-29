@@ -3,14 +3,12 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Pause, Play, Repeat, Volume2, VolumeX } from 'lucide-react';
-import { AUDIO_TRACKS } from '@/data/umrahContent';
-import { UI_STRINGS } from '@/data/translations';
-import { t } from '@/lib/i18n';
+import { useLocale } from '@/lib/i18n';
 import { useAudioStore } from '@/store/useAudioStore';
 import { useUmrahStore } from '@/store/useUmrahStore';
 
 export function FloatingAudioPill({ isDaylight }: { isDaylight: boolean }) {
-  const language = useUmrahStore((s) => s.language);
+  const { locale } = useLocale();
   const currentStage = useUmrahStore((s) => s.currentStage);
 
   const isPlaying = useAudioStore((s) => s.isPlaying);
@@ -24,7 +22,9 @@ export function FloatingAudioPill({ isDaylight }: { isDaylight: boolean }) {
 
   if (currentStage === 'welcome') return null;
 
-  const trackMeta = currentTrack ? AUDIO_TRACKS[currentTrack] : AUDIO_TRACKS.talbiyah;
+  const trackTitle = currentTrack
+    ? locale.audioTracks[currentTrack]
+    : locale.audioTracks.talbiyah;
 
   return (
     <motion.div
@@ -40,7 +40,7 @@ export function FloatingAudioPill({ isDaylight }: { isDaylight: boolean }) {
       <button
         type="button"
         onClick={togglePlay}
-        aria-label={isPlaying ? t(UI_STRINGS.pauseAudio, language) : t(UI_STRINGS.playAudio, language)}
+        aria-label={isPlaying ? locale.ui.pauseAudio : locale.ui.playAudio}
         className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amber-500 text-stone-950 shadow-sm transition hover:bg-amber-400 active:scale-95"
       >
         {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
@@ -63,10 +63,10 @@ export function FloatingAudioPill({ isDaylight }: { isDaylight: boolean }) {
           ))}
         </div>
         <div className="max-w-[140px] truncate text-xs font-medium">
-          <span>{t(trackMeta.title, language)}</span>
+          <span>{trackTitle}</span>
           {audioMode === 'speech' && isPlaying && (
             <span className="ms-1 text-[10px] opacity-65">
-              ({t(UI_STRINGS.audioModeSpeechFallback, language)})
+              ({locale.ui.audioModeSpeechFallback})
             </span>
           )}
         </div>
@@ -76,8 +76,8 @@ export function FloatingAudioPill({ isDaylight }: { isDaylight: boolean }) {
       <button
         type="button"
         onClick={toggleLoop}
-        aria-label={t(UI_STRINGS.loopLabel, language)}
-        title={t(UI_STRINGS.loopLabel, language)}
+        aria-label={locale.ui.loopLabel}
+        title={locale.ui.loopLabel}
         className={`flex h-7 w-7 items-center justify-center rounded-full transition active:scale-95 ${
           isLooping
             ? 'bg-emerald-500/25 text-emerald-400'

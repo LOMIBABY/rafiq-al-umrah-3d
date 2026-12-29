@@ -1,0 +1,202 @@
+{
+  "ui": {
+    "appName": "Rafiq Al-Umrah 3D",
+    "appTagline": "Compagnon 3D interactif étape par étape selon la Sunna authentique",
+    "startUmrah": "Commencer la Omra",
+    "resumeSession": "Reprendre votre Omra",
+    "chooseLanguage": "Choisir la langue",
+    "genderLabel": "Adapter les règles jurisprudentielles",
+    "brother": "Homme",
+    "sister": "Femme",
+    "makkahTime": "La Mecque",
+    "themeAuto": "Auto",
+    "themeNight": "Nuit",
+    "themeDay": "Jour",
+    "batterySaver": "Économie d’énergie",
+    "highVisuals": "3D Haute Qualité",
+    "inspect3D": "Vue libre 3D",
+    "previousStep": "Précédent",
+    "nextStep": "Étape suivante",
+    "lapCompletedTap": "Tour terminé",
+    "doubtButton": "Vérifier le nombre de tours",
+    "ihramProhibitionsBtn": "Interdits de l’Ihram",
+    "companionBtn": "Guide & Hors-ligne",
+    "downloadOfflineAudio": "Télécharger l’audio hors-ligne",
+    "offlineReady": "Prêt hors-ligne pour Al-Masjid Al-Haram",
+    "downloading": "Téléchargement...",
+    "minimizePanel": "Voir la scène 3D",
+    "expandPanel": "Afficher le guide",
+    "rulingRukn": "Pilier (Rukn)",
+    "rulingWajib": "Obligatoire (Wajib)",
+    "rulingSunnah": "Sunna authentique",
+    "playAudio": "Écouter",
+    "pauseAudio": "Pause",
+    "loopLabel": "Boucle",
+    "resetUmrah": "Nouvelle Omra",
+    "shareCompletion": "Partager",
+    "taqabbalAllah": "Qu’Allah accepte votre Omra et pardonne vos péchés",
+    "greenLightsToggle": "Dans la zone des lumières vertes",
+    "hydrationAlert": "Rappel d’hydratation : buvez régulièrement de l’eau.",
+    "audioModeSpeechFallback": "Synthèse vocale",
+    "tabAudioPwa": "Audio & Hors-ligne",
+    "tabProhibitions": "Interdits de l’Ihram",
+    "tabHaramTips": "Conseils au Haram",
+    "volumeLabel": "Volume",
+    "speedLabel": "Vitesse",
+    "autoPlayLabel": "Lecture auto à chaque étape",
+    "audioFilesHeading": "Pistes MP3 /public/audio/ (avec repli vocal) :",
+    "capacitorHeading": "Empaquetage natif Capacitor iOS / Android",
+    "minutesUnit": "min",
+    "webglFallbackTitle": "Mode guidé (vue 3D indisponible)",
+    "webglFallbackDesc": "La 3D n’est pas disponible sur ce navigateur, mais tous les compteurs, invocations et audios restent actifs."
+  },
+  "stages": {
+    "welcome": {
+      "title": "Rafiq Al-Umrah 3D",
+      "subtitle": "La Maison Sacrée",
+      "summary": "Préparez-vous spirituellement étape par étape",
+      "landmarkLabel": "Sainte Kaaba"
+    },
+    "ihram": {
+      "title": "1. Ihram et Miqat",
+      "subtitle": "Intention et Talbiyah",
+      "summary": "Effectuer le Ghusl, se parfumer le corps, revêtir l’Ihram et formuler l’intention au Miqat.",
+      "landmarkLabel": "Boussole du Miqat vers La Mecque"
+    },
+    "masjid": {
+      "title": "2. Entrée dans Al-Masjid Al-Haram",
+      "subtitle": "Sérénité et invocation d’entrée",
+      "summary": "Entrer calmement du pied droit et réciter l’invocation authentique.",
+      "landmarkLabel": "Esplanade du Mataf et Kaaba"
+    },
+    "tawaf": {
+      "title": "3. Tawaf (7 Tours)",
+      "subtitle": "7 tours dans le sens antihoraire depuis la Pierre Noire",
+      "summary": "Gardez la Kaaba à votre gauche et passez à l’extérieur du Hijr Ismail.",
+      "landmarkLabel": "Pierre Noire • Coin Yéménite • Hijr Ismail"
+    },
+    "maqam": {
+      "title": "4. Maqam Ibrahim et Zamzam",
+      "subtitle": "2 Rak’ats après le Tawaf et eau de Zamzam",
+      "summary": "Priez 2 rak’ats derrière Maqam Ibrahim (Al-Kafirun & Al-Ikhlas), puis buvez Zamzam.",
+      "landmarkLabel": "Maqam Ibrahim"
+    },
+    "sai": {
+      "title": "5. Sa’i : Safa et Marwa (7 Parcours)",
+      "subtitle": "Commencer à Safa et terminer à Marwa",
+      "summary": "De Safa à Marwa = 1 parcours, de Marwa à Safa = 2, jusqu’au 7e à Marwa.",
+      "landmarkLabel": "Mas’a • Safa • Lumières vertes • Marwa"
+    },
+    "tahallul": {
+      "title": "6. Tahallul (Rasage ou Raccourcissement)",
+      "subtitle": "Accomplissement des rites de la Omra",
+      "summary": "Les hommes rasent ou coupent uniformément les cheveux ; les femmes coupent la longueur d’une phalange.",
+      "landmarkLabel": "Omra accomplie"
+    }
+  },
+  "landmarks": {
+    "blackStone": "Pierre Noire (Départ / Fin)",
+    "yemeniCorner": "Coin Yéménite",
+    "hijrIsmail": "Hijr Ismail (Passez à l’extérieur)",
+    "maqamIbrahim": "Maqam Ibrahim",
+    "zamzam": "Eau de Zamzam",
+    "safa": "Mont Safa (Départ)",
+    "marwa": "Mont Marwa (Fin)",
+    "greenZone": "Zone des lumières vertes",
+    "compassToMakkah": "Direction de La Mecque"
+  },
+  "saiDirection": {
+    "safaToMarwa": "Parcours {n} : Safa → Marwa",
+    "marwaToSafa": "Parcours {n} : Marwa → Safa"
+  },
+  "content": {
+    "ihramChecklist": {
+      "ghusl": "Ghusl (bain rituel) avant l’Ihram (Sunna)",
+      "perfume": "Parfumer le corps uniquement, pas le vêtement (hommes)",
+      "attire": "Porter Izar & Rida (hommes) / tenue pudique sans niqab ni gants (femmes)",
+      "intention": "Intention au Miqat : « Labbayka Allahumma Omra »"
+    },
+    "talbiyah": {
+      "translation": "Me voici, ô Allah, pour la Omra. Me voici, Tu n’as aucun associé, me voici. La louange, les bienfaits et la royauté T’appartiennent.",
+      "source": "Sahih Al-Bukhari (1549) • Sahih Muslim (1184)",
+      "gradeBadge": "Authentique (Bukhari & Muslim)"
+    },
+    "ghuslCitation": {
+      "translation": "Le bain rituel et le parfum avant l’Ihram sont établis dans la Sunna authentique.",
+      "source": "Sahih Al-Bukhari (271) • Sahih Muslim (1189)",
+      "gradeBadge": "Sahih"
+    },
+    "enterMasjidDua": {
+      "translation": "Entrez du pied droit : « Au nom d’Allah... Ô Allah, ouvre-moi les portes de Ta miséricorde. »",
+      "source": "Sahih Muslim (713) • Sahih Al-Bukhari (168)",
+      "gradeBadge": "Sahih"
+    },
+    "yemeniToBlackStoneDua": {
+      "translation": "« Seigneur, accorde-nous belle part ici-bas, belle part dans l’au-delà, et préserve-nous du châtiment du Feu. » (Coran 2:201)",
+      "source": "Coran (2:201) • Pratique authentique entre les deux coins",
+      "gradeBadge": "Coran & Sunna"
+    },
+    "tawafAlerts": {
+      "ramlIdtibaMale": "Sunna pour les hommes (Tours 1–3) : Idtiba’ (épaule droite découverte) & Raml (marche rapide).",
+      "normalPaceAlert": "Tours 4–7 : Marchez à un rythme normal avec recueillement et invocations.",
+      "hijrIsmailReminder": "Règle essentielle : Hijr Ismail fait partie de la Kaaba ; marchez à l’extérieur du mur (Bukhari 1584).",
+      "noFixedDuaNote": "Note authentique : Aucune invocation spécifique n’est prescrite par tour dans la Sunna. Invoquez Allah librement avec sincérité.",
+      "doubtRule": "Principe de certitude : En cas de doute (ex. 3 ou 4), retenez le nombre inférieur certain (3) et poursuivez (Sahih Muslim 571)."
+    },
+    "maqamAndZamzam": {
+      "surahRef": "Sourate Al-Baqarah (2:125) • Sahih Muslim (1218)",
+      "prayerNote": "Priez 2 rak’ats derrière Maqam Ibrahim (même plus loin dans la mosquée) : Al-Kafirun puis Al-Ikhlas.",
+      "zamzamHadith": {
+        "translation": "« Elle est bénie, c’est une nourriture qui rassasie. » (Sahih Muslim 2473). Le Prophète ﷺ en but après le Tawaf (Bukhari 1635).",
+        "source": "Sahih Muslim (2473) • Sahih Al-Bukhari (1635)",
+        "gradeBadge": "Sahih"
+      }
+    },
+    "saiContent": {
+      "safaDua": {
+        "translation": "À Safa & Marwa : Orientez-vous vers la Qibla, dites Allahu Akbar 3 fois, récitez ce Dhikr puis invoquez Allah.",
+        "source": "Sahih Muslim (1218) • Hadith de Jabir ibn Abdillah",
+        "gradeBadge": "Sahih Muslim"
+      },
+      "greenLightsMaleAlert": "Zone des lumières vertes : Sunna pour les hommes de trottiner légèrement entre les deux repères verts.",
+      "greenLightsFemaleAlert": "Zone des lumières vertes : Les femmes marchent à leur rythme normal sans courir."
+    },
+    "tahallulContent": {
+      "citation": {
+        "translation": "Le Prophète ﷺ a invoqué 3 fois pour ceux qui rasent et 1 fois pour ceux qui raccourcissent. Les femmes coupent la longueur d’une phalange.",
+        "source": "Sahih Al-Bukhari (1727) • Sahih Muslim (1301)",
+        "gradeBadge": "Authentique"
+      }
+    },
+    "ihramProhibitions": [
+      "Couper les cheveux ou les ongles.",
+      "Se parfumer après l’entrée en Ihram.",
+      "Port de vêtements cousus ajustés pour l’homme.",
+      "Couvrir la tête pour l’homme ; porter le niqab ou des gants pour la femme.",
+      "Rapports conjugaux, contrat de mariage, disputes et péchés.",
+      "Chasser le gibier terrestre ou couper les arbres du Haram."
+    ],
+    "emergencyTips": [
+      {
+        "title": "Objets perdus et points de rencontre",
+        "body": "Notez le numéro de votre porte d’entrée (ex. Porte 79). Des bureaux des objets trouvés entourent les esplanades."
+      },
+      {
+        "title": "Fauteuils roulants et voiturettes",
+        "body": "Des fauteuils roulants et voiturettes électriques officiels sont disponibles aux étages supérieurs dédiés."
+      },
+      {
+        "title": "Hydratation et sécurité dans la foule",
+        "body": "Buvez régulièrement. Ne poussez jamais pour toucher la Pierre Noire ; faire signe de loin en disant Allahu Akbar est la Sunna (Bukhari 1612)."
+      }
+    ]
+  },
+  "audioTracks": {
+    "talbiyah": "Talbiyah Prophétique",
+    "enter_masjid": "Invocation d’entrée au Masjid",
+    "yemeni_dua": "Invocation du Coin Yéménite",
+    "maqam_ibrahim": "Verset de Maqam Ibrahim",
+    "safa_marwa": "Récitation de Safa et Marwa",
+    "lap_chime": "Sonnerie de tour"
+  }
+}

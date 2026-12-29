@@ -2,10 +2,20 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Compass, Play, RotateCcw, Sparkles, User, Users, WifiOff } from 'lucide-react';
-import { LANGUAGES, formatLocalizedNumber, t } from '@/lib/i18n';
-import { UI_STRINGS } from '@/data/translations';
-import { STAGES } from '@/data/umrahContent';
+import {
+  Compass,
+  Play,
+  RotateCcw,
+  Sparkles,
+  User,
+  Users,
+  WifiOff,
+} from 'lucide-react';
+import {
+  formatLocalizedNumber,
+  getRegisteredLanguages,
+  useLocale,
+} from '@/lib/i18n';
 import { useUmrahStore } from '@/store/useUmrahStore';
 import { useAudioStore } from '@/store/useAudioStore';
 
@@ -18,7 +28,7 @@ export function WelcomeScreen({
   isDaylight,
   onOpenCompanion,
 }: WelcomeScreenProps) {
-  const language = useUmrahStore((s) => s.language);
+  const { locale, language } = useLocale();
   const gender = useUmrahStore((s) => s.gender);
   const hasStarted = useUmrahStore((s) => s.hasStarted);
   const lastActiveStage = useUmrahStore((s) => s.lastActiveStage);
@@ -31,8 +41,11 @@ export function WelcomeScreen({
 
   const offlineStatus = useAudioStore((s) => s.offlineCachingStatus);
 
+  const languages = getRegisteredLanguages();
   const savedStageInfo =
-    lastActiveStage !== 'welcome' ? STAGES[lastActiveStage] : STAGES.ihram;
+    lastActiveStage !== 'welcome'
+      ? locale.stages[lastActiveStage]
+      : locale.stages.ihram;
 
   return (
     <div className="pointer-events-none fixed inset-0 z-20 flex flex-col justify-between p-4 sm:p-6">
@@ -51,7 +64,7 @@ export function WelcomeScreen({
         >
           <Compass className="h-5 w-5 text-amber-500" />
           <span className="text-sm font-bold tracking-wide">
-            {t(UI_STRINGS.appName, language)}
+            {locale.ui.appName}
           </span>
         </div>
 
@@ -67,8 +80,8 @@ export function WelcomeScreen({
           <WifiOff className="h-3.5 w-3.5 text-emerald-500" />
           <span>
             {offlineStatus === 'ready'
-              ? t(UI_STRINGS.offlineReady, language)
-              : t(UI_STRINGS.companionBtn, language)}
+              ? locale.ui.offlineReady
+              : locale.ui.companionBtn}
           </span>
         </button>
       </motion.header>
@@ -90,31 +103,31 @@ export function WelcomeScreen({
               isDaylight ? 'text-emerald-950' : 'text-amber-100'
             }`}
           >
-            {t(UI_STRINGS.appName, language)}
+            {locale.ui.appName}
           </h1>
           <p
             className={`mt-1.5 text-xs leading-relaxed sm:text-sm ${
               isDaylight ? 'text-stone-600' : 'text-emerald-100/80'
             }`}
           >
-            {t(UI_STRINGS.appTagline, language)}
+            {locale.ui.appTagline}
           </p>
         </div>
 
-        {/* 6-Language Selector Grid */}
+        {/* 15-Language Lazy-Loaded Selector Grid */}
         <div className="mb-4">
           <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider opacity-70">
-            {t(UI_STRINGS.chooseLanguage, language)}
+            {locale.ui.chooseLanguage}
           </p>
-          <div className="grid grid-cols-3 gap-2">
-            {LANGUAGES.map((lang) => {
+          <div className="grid max-h-36 grid-cols-3 gap-1.5 overflow-y-auto pe-1 sm:max-h-40">
+            {languages.map((lang) => {
               const active = language === lang.code;
               return (
                 <button
                   key={lang.code}
                   type="button"
                   onClick={() => setLanguage(lang.code)}
-                  className={`rounded-xl border px-2.5 py-2 text-center transition active:scale-95 ${
+                  className={`rounded-xl border px-2 py-1.5 text-center transition active:scale-95 ${
                     active
                       ? 'border-amber-400 bg-amber-500 text-stone-950 shadow-md'
                       : isDaylight
@@ -122,7 +135,7 @@ export function WelcomeScreen({
                       : 'border-white/10 bg-white/5 text-emerald-50 hover:bg-white/10'
                   }`}
                 >
-                  <div className="text-xs font-bold sm:text-sm">
+                  <div className="truncate text-xs font-bold">
                     {lang.nativeName}
                   </div>
                 </button>
@@ -134,7 +147,7 @@ export function WelcomeScreen({
         {/* Gender Selector for Accurate Fiqh Rulings */}
         <div className="mb-5">
           <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider opacity-70">
-            {t(UI_STRINGS.genderLabel, language)}
+            {locale.ui.genderLabel}
           </p>
           <div className="grid grid-cols-2 gap-2">
             <button
@@ -149,7 +162,7 @@ export function WelcomeScreen({
               }`}
             >
               <User className="h-3.5 w-3.5" />
-              <span>{t(UI_STRINGS.brother, language)}</span>
+              <span>{locale.ui.brother}</span>
             </button>
             <button
               type="button"
@@ -163,7 +176,7 @@ export function WelcomeScreen({
               }`}
             >
               <Users className="h-3.5 w-3.5" />
-              <span>{t(UI_STRINGS.sister, language)}</span>
+              <span>{locale.ui.sister}</span>
             </button>
           </div>
         </div>
@@ -176,7 +189,7 @@ export function WelcomeScreen({
             className="flex w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 px-5 py-4 text-base font-extrabold text-stone-950 shadow-lg shadow-amber-500/25 transition hover:brightness-105 active:scale-[0.98]"
           >
             <Play className="h-5 w-5 fill-current" />
-            <span>{t(UI_STRINGS.startUmrah, language)}</span>
+            <span>{locale.ui.startUmrah}</span>
           </button>
 
           {hasStarted && (
@@ -191,11 +204,11 @@ export function WelcomeScreen({
             >
               <span className="flex items-center gap-2">
                 <RotateCcw className="h-4 w-4 text-emerald-400" />
-                <span>{t(UI_STRINGS.resumeSession, language)}</span>
+                <span>{locale.ui.resumeSession}</span>
               </span>
               <span className="flex items-center gap-1 rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[11px] text-emerald-300">
                 <Sparkles className="h-3 w-3" />
-                {t(savedStageInfo.title, language)}
+                {savedStageInfo.title}
                 {lastActiveStage === 'tawaf' &&
                   ` (${formatLocalizedNumber(tawafLap, language)}/7)`}
                 {lastActiveStage === 'sai' &&

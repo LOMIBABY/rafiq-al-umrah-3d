@@ -4,27 +4,17 @@ import React, { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Html } from '@react-three/drei';
 import * as THREE from 'three';
-import type { LanguageCode, UmrahStageId } from '@/types/umrah';
-import { t } from '@/lib/i18n';
+import type { LocaleDictionary, UmrahStageId } from '@/types/umrah';
 
 interface MiqatCompassProps {
   currentStage: UmrahStageId;
-  language: LanguageCode;
+  locale: LocaleDictionary;
   isDaylight: boolean;
 }
 
-const COMPASS_LABEL = {
-  ar: 'نحو مكة المكرمة',
-  en: 'Direction to Makkah',
-  fr: 'Direction de La Mecque',
-  ur: 'مکہ مکرمہ کی سمت',
-  id: 'Arah ke Makkah',
-  tr: 'Mekke Yönü',
-};
-
 export function MiqatCompass({
   currentStage,
-  language,
+  locale,
   isDaylight,
 }: MiqatCompassProps) {
   const outerRingRef = useRef<THREE.Mesh>(null);
@@ -73,7 +63,7 @@ export function MiqatCompass({
         />
       </mesh>
 
-      {/* Compass Needle pointing directly toward Kaaba at [0, 0, 0] (angle = -3*PI/4 in XZ -> rotated +45deg) */}
+      {/* Compass Needle pointing directly toward Kaaba at [0, 0, 0] */}
       <group rotation={[0, -Math.PI / 4, 0]} position={[0, 0.25, 0]}>
         <mesh position={[0, 0, -0.55]} rotation={[-Math.PI / 2, 0, 0]}>
           <coneGeometry args={[0.26, 1.2, 4]} />
@@ -111,7 +101,7 @@ export function MiqatCompass({
 
       <Html position={[0, 1.4, 0]} center distanceFactor={10}>
         <div className="pointer-events-none whitespace-nowrap rounded-full border border-amber-400/50 bg-stone-950/85 px-3 py-1 text-xs font-semibold text-amber-200 shadow-lg backdrop-blur">
-          {t(COMPASS_LABEL, language)}
+          {locale.landmarks.compassToMakkah}
         </div>
       </Html>
     </group>

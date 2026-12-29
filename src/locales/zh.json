@@ -1,0 +1,202 @@
+{
+  "ui": {
+    "appName": "Rafiq Al-Umrah 3D",
+    "appTagline": "严格遵循纯正圣行的 3D 交互式副朝分步指南",
+    "startUmrah": "开始副朝",
+    "resumeSession": "继续上次进度",
+    "chooseLanguage": "选择语言",
+    "genderLabel": "按性别适配教法细则",
+    "brother": "男朝觐者",
+    "sister": "女朝觐者",
+    "makkahTime": "麦加时间",
+    "themeAuto": "自动",
+    "themeNight": "夜间",
+    "themeDay": "日间",
+    "batterySaver": "禁寺省电模式",
+    "highVisuals": "高清 3D 模式",
+    "inspect3D": "自由 3D 视角",
+    "previousStep": "上一步",
+    "nextStep": "下一阶段",
+    "lapCompletedTap": "完成一圈",
+    "doubtButton": "核对圈数",
+    "ihramProhibitionsBtn": "受戒禁忌",
+    "companionBtn": "助手与离线",
+    "downloadOfflineAudio": "下载全部音频以供离线使用",
+    "offlineReady": "已准备好在禁寺离线使用",
+    "downloading": "正在缓存...",
+    "minimizePanel": "查看完整 3D 场景",
+    "expandPanel": "显示指南",
+    "rulingRukn": "要素 (Rukn)",
+    "rulingWajib": "当然 (Wajib)",
+    "rulingSunnah": "圣行 (Sunnah)",
+    "playAudio": "收听",
+    "pauseAudio": "暂停",
+    "loopLabel": "循环",
+    "resetUmrah": "重新开始新副朝",
+    "shareCompletion": "分享完成",
+    "taqabbalAllah": "祈求真主接纳您的副朝并饶恕您的罪过",
+    "greenLightsToggle": "我正处于绿灯区域",
+    "hydrationAlert": "饮水提醒：请定期饮水以保持体力。",
+    "audioModeSpeechFallback": "语音朗读",
+    "tabAudioPwa": "音频与离线",
+    "tabProhibitions": "受戒禁忌",
+    "tabHaramTips": "禁寺贴士",
+    "volumeLabel": "音量",
+    "speedLabel": "语速",
+    "autoPlayLabel": "进入各阶段自动播放",
+    "audioFilesHeading": "/public/audio/ MP3 音频文件（支持语音回退）：",
+    "capacitorHeading": "Capacitor iOS / Android 原生打包",
+    "minutesUnit": "分钟",
+    "webglFallbackTitle": "简易引导模式（3D 不可用）",
+    "webglFallbackDesc": "当前浏览器不支持 3D 渲染，但所有计数器、祈祷词和音频均可正常使用。"
+  },
+  "stages": {
+    "welcome": {
+      "title": "Rafiq Al-Umrah 3D",
+      "subtitle": "天房禁寺",
+      "summary": "循序渐进地为您的副朝做好精神准备",
+      "landmarkLabel": "神圣天房"
+    },
+    "ihram": {
+      "title": "1. 受戒与戒关 (Ihram & Miqat)",
+      "subtitle": "副朝举意与应召词",
+      "summary": "大净、在身体抹香（男性）、穿受戒服并在戒关处举意。",
+      "landmarkLabel": "指向麦加的戒关罗盘"
+    },
+    "masjid": {
+      "title": "2. 进入禁寺",
+      "subtitle": "端庄宁静与入寺祈祷词",
+      "summary": "先迈右脚平静入寺，并诵念正确的入寺祈祷词。",
+      "landmarkLabel": "巡游广场与天房"
+    },
+    "tawaf": {
+      "title": "3. 环游天房 (7圈)",
+      "subtitle": "从黑石出发逆时针环游 7 圈",
+      "summary": "使天房位于左侧，务必从伊斯玛仪石墙 (Hijr Ismail) 外侧绕行 7 圈。",
+      "landmarkLabel": "黑石 • 也门角 • 伊斯玛仪石墙"
+    },
+    "maqam": {
+      "title": "4. 易卜拉欣站处与渗渗泉",
+      "subtitle": "环游后两拜圣行礼与饮渗渗泉水",
+      "summary": "在易卜拉欣站处后礼两拜（诵《不信道者章》与《忠诚章》），然后饮渗渗泉水。",
+      "landmarkLabel": "易卜拉欣站处"
+    },
+    "sai": {
+      "title": "5. 萨法与麦尔卧奔走 (7趟)",
+      "subtitle": "始于萨法山，终于麦尔卧山",
+      "summary": "从萨法到麦尔卧为第 1 趟，返回为第 2 趟，第 7 趟结束于麦尔卧山。",
+      "landmarkLabel": "奔走廊 • 萨法 • 绿灯区 • 麦尔卧"
+    },
+    "tahallul": {
+      "title": "6. 剃发或剪发开戒 (Tahallul)",
+      "subtitle": "圆满完成副朝仪式",
+      "summary": "男性剃光或均匀修剪全头头发；女性剪去指节长度的发梢。副朝至此圆满完成。",
+      "landmarkLabel": "副朝圆满完成"
+    }
+  },
+  "landmarks": {
+    "blackStone": "黑石（起点 / 终点）",
+    "yemeniCorner": "也门角",
+    "hijrIsmail": "伊斯玛仪石墙（请从外侧绕行）",
+    "maqamIbrahim": "易卜拉欣站处",
+    "zamzam": "渗渗泉水",
+    "safa": "萨法山（起点）",
+    "marwa": "麦尔卧山（终点）",
+    "greenZone": "绿灯区域",
+    "compassToMakkah": "朝向麦加"
+  },
+  "saiDirection": {
+    "safaToMarwa": "第 {n} 趟：萨法 → 麦尔卧",
+    "marwaToSafa": "第 {n} 趟：麦尔卧 → 萨法"
+  },
+  "content": {
+    "ihramChecklist": {
+      "ghusl": "受戒前洗大净 (圣行)",
+      "perfume": "仅在身体抹香，不可抹在戒衣上 (男性)",
+      "attire": "男性穿上下两片戒衣 / 女性穿端庄常服（不戴面纱和手套）",
+      "intention": "在戒关举意：「Labbayka Allahumma Umrah」"
+    },
+    "talbiyah": {
+      "translation": "主啊！我响应您的召唤来行副朝。您独一无二，我响应您。一切赞颂、恩典与主权皆归于您。",
+      "source": "《布哈里圣训实录》(1549) • 《穆斯林圣训实录》(1184)",
+      "gradeBadge": "一致同意"
+    },
+    "ghuslCitation": {
+      "translation": "受戒前洗大净与抹香是确凿的圣行。",
+      "source": "《布哈里圣训实录》(271) • 《穆斯林圣训实录》(1189)",
+      "gradeBadge": "正确 (Sahih)"
+    },
+    "enterMasjidDua": {
+      "translation": "先迈右脚入寺：「奉真主之名……主啊，求您为我敞开慈悯之门。」",
+      "source": "《穆斯林圣训实录》(713) • 《布哈里圣训实录》(168)",
+      "gradeBadge": "正确 (Sahih)"
+    },
+    "yemeniToBlackStoneDua": {
+      "translation": "「我们的主啊！求您在今世赏赐我们美好，在后世也赏赐我们美好，并求您保护我们免遭火狱的刑罚。」(2:201)",
+      "source": "《古兰经》(2:201) • 两角之间的圣行祈祷词",
+      "gradeBadge": "经训明文"
+    },
+    "tawafAlerts": {
+      "ramlIdtibaMale": "男性圣行（第 1–3 圈）：露右肩 (Idtiba’) 并小步快走 (Raml)。",
+      "normalPaceAlert": "第 4–7 圈：保持正常平稳步伐，专心记念真主与祈祷。",
+      "hijrIsmailReminder": "重要教法：伊斯玛仪石墙属于天房一部分，必须从石墙外侧绕行 (布哈里 1584)。",
+      "noFixedDuaNote": "圣行提示：纯正圣行中并未规定每一圈的固定祈祷词，请发自内心真诚祈祷。",
+      "doubtRule": "确信原则：若怀疑走了 3 圈还是 4 圈，按确定的较小数 (3) 继续完成 (穆斯林 571)。"
+    },
+    "maqamAndZamzam": {
+      "surahRef": "《古兰经》黄牛章 (2:125) • 《穆斯林圣训实录》(1218)",
+      "prayerNote": "在易卜拉欣站处后礼两拜（若拥挤可在大殿后方对齐处礼）：第一拜诵《不信道者章》，第二拜诵《忠诚章》。",
+      "zamzamHadith": {
+        "translation": "「确然，它是吉祥的，也是令人饱足的食物。」(穆斯林 2473) 先知 ﷺ 在环游后饮了渗渗泉水 (布哈里 1635)。",
+        "source": "《穆斯林圣训实录》(2473) • 《布哈里圣训实录》(1635)",
+        "gradeBadge": "正确 (Sahih)"
+      }
+    },
+    "saiContent": {
+      "safaDua": {
+        "translation": "在萨法与麦尔卧山上：面向天房，念三次“真主至大”，诵此赞词并真诚祈祷三次。",
+        "source": "《穆斯林圣训实录》(1218) • 贾比尔传述",
+        "gradeBadge": "穆斯林圣训"
+      },
+      "greenLightsMaleAlert": "绿灯区域：男性在两处绿灯标记之间轻快小跑为圣行（请注意人群安全）。",
+      "greenLightsFemaleAlert": "绿灯区域：女性保持正常端庄步伐行走，不可奔跑。"
+    },
+    "tahallulContent": {
+      "citation": {
+        "translation": "先知 ﷺ 为剃光头者祈求三次饶恕，为剪短者祈求一次。女性仅剪去约一指节长的发梢。",
+        "source": "《布哈里圣训实录》(1727) • 《穆斯林圣训实录》(1301)",
+        "gradeBadge": "一致同意"
+      }
+    },
+    "ihramProhibitions": [
+      "剃剪毛发或修剪指甲。",
+      "受戒后使用香料或香水。",
+      "男性穿着缝制贴身的衣物（如衬衫、长裤、袜子）。",
+      "男性遮盖头部；女性戴面纱或手套。",
+      "夫妻房事、缔结婚约、争吵及污言秽语。",
+      "猎杀陆地动物或折损禁地草木。"
+    ],
+    "emergencyTips": [
+      {
+        "title": "失物招领与集合点",
+        "body": "请记住您进入的大门编号（如 79 号门）。外广场四周设有失物招领处。"
+      },
+      {
+        "title": "轮椅与电动代步车",
+        "body": "上层专用通道提供官方轮椅和电动代步车供老人及行动不便者使用。"
+      },
+      {
+        "title": "补水与人群安全",
+        "body": "每两圈喝一次水。切勿推挤人群去亲吻黑石；在人群中远望抬手示意并念“真主至大”即合乎圣行 (布哈里 1612)。"
+      }
+    ]
+  },
+  "audioTracks": {
+    "talbiyah": "应召词 (Talbiyah)",
+    "enter_masjid": "入寺祈祷词",
+    "yemeni_dua": "也门角祈祷词",
+    "maqam_ibrahim": "易卜拉欣站处经文",
+    "safa_marwa": "萨法与麦尔卧赞词",
+    "lap_chime": "完成一圈提示音"
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "ui": {
+    "appName": "Rafiq Al-Umrah 3D",
+    "appTagline": "Interaktiver 3D-Umrah-Begleiter Schritt für Schritt gemäß authentischer Sunnah",
+    "startUmrah": "Umrah beginnen",
+    "resumeSession": "Sitzung fortsetzen",
+    "chooseLanguage": "Sprache wählen",
+    "genderLabel": "Fiqh-Regeln anpassen",
+    "brother": "Pilger (Mann)",
+    "sister": "Pilgerin (Frau)",
+    "makkahTime": "Mekka-Zeit",
+    "themeAuto": "Auto",
+    "themeNight": "Nacht",
+    "themeDay": "Tag",
+    "batterySaver": "Haram-Energiesparmodus",
+    "highVisuals": "Hohe 3D-Qualität",
+    "inspect3D": "Freie 3D-Ansicht",
+    "previousStep": "Zurück",
+    "nextStep": "Nächster Schritt",
+    "lapCompletedTap": "Runde beendet",
+    "doubtButton": "Rundenzahl prüfen",
+    "ihramProhibitionsBtn": "Ihram-Verbote",
+    "companionBtn": "Begleiter & Offline",
+    "downloadOfflineAudio": "Alle Audios für Offline-Nutzung speichern",
+    "offlineReady": "Offline bereit für Al-Masjid Al-Haram",
+    "downloading": "Wird gespeichert...",
+    "minimizePanel": "Vollbild-3D-Ansicht",
+    "expandPanel": "Anleitung zeigen",
+    "rulingRukn": "Säule (Rukn)",
+    "rulingWajib": "Pflicht (Wajib)",
+    "rulingSunnah": "Sunnah",
+    "playAudio": "Anhören",
+    "pauseAudio": "Pause",
+    "loopLabel": "Schleife",
+    "resetUmrah": "Neue Umrah starten",
+    "shareCompletion": "Teilen",
+    "taqabbalAllah": "Möge Allah Ihre Umrah annehmen und Ihre Sünden vergeben",
+    "greenLightsToggle": "Im Bereich der grünen Lichter",
+    "hydrationAlert": "Trink-Erinnerung: Trinken Sie regelmäßig Wasser.",
+    "audioModeSpeechFallback": "Sprachausgabe",
+    "tabAudioPwa": "Audio & Offline",
+    "tabProhibitions": "Ihram-Verbote",
+    "tabHaramTips": "Haram-Tipps",
+    "volumeLabel": "Lautstärke",
+    "speedLabel": "Tempo",
+    "autoPlayLabel": "Automatisch pro Schritt abspielen",
+    "audioFilesHeading": "/public/audio/ MP3-Dateien (mit Sprach-Fallback):",
+    "capacitorHeading": "Native Capacitor iOS / Android-Paketierung",
+    "minutesUnit": "Min.",
+    "webglFallbackTitle": "Geführter Modus (3D nicht verfügbar)",
+    "webglFallbackDesc": "3D-Darstellung wird hier nicht unterstützt, aber alle Zähler, Bittgebete und Audios funktionieren vollständig."
+  },
+  "stages": {
+    "welcome": {
+      "title": "Rafiq Al-Umrah 3D",
+      "subtitle": "Das Heilige Haus",
+      "summary": "Bereiten Sie sich spirituell Schritt für Schritt vor",
+      "landmarkLabel": "Heilige Kaaba"
+    },
+    "ihram": {
+      "title": "1. Ihram & Miqat",
+      "subtitle": "Absicht & Talbiyah",
+      "summary": "Ghusl vollziehen, Körper parfümieren (Männer), Ihram anlegen und am Miqat die Absicht fassen.",
+      "landmarkLabel": "Miqat-Kompass nach Mekka"
+    },
+    "masjid": {
+      "title": "2. Betreten der Al-Masjid Al-Haram",
+      "subtitle": "Ehrfurcht & Eingangs-Dua",
+      "summary": "Ruhig mit dem rechten Fuß zuerst eintreten und das authentische Bittgebet sprechen.",
+      "landmarkLabel": "Mataf & Kaaba"
+    },
+    "tawaf": {
+      "title": "3. Tawaf (7 Runden)",
+      "subtitle": "7 Umrundungen gegen den Uhrzeigersinn ab dem Schwarzen Stein",
+      "summary": "Die Kaaba links halten und außerhalb des Hijr Ismail 7 volle Runden gehen.",
+      "landmarkLabel": "Schwarzer Stein • Jemenitische Ecke • Hijr Ismail"
+    },
+    "maqam": {
+      "title": "4. Maqam Ibrahim & Zamzam",
+      "subtitle": "2 Rak’at nach dem Tawaf & Zamzam-Wasser",
+      "summary": "2 Rak’at hinter Maqam Ibrahim beten (Al-Kafirun & Al-Ikhlas) und Zamzam trinken.",
+      "landmarkLabel": "Maqam Ibrahim"
+    },
+    "sai": {
+      "title": "5. Sa’i: Safa & Marwa (7 Strecken)",
+      "subtitle": "Beginn bei Safa und Ende bei Marwa",
+      "summary": "Safa nach Marwa = 1, Marwa nach Safa = 2, Ende bei Marwa in Runde 7.",
+      "landmarkLabel": "Mas’a • Safa • Grüne Lichter • Marwa"
+    },
+    "tahallul": {
+      "title": "6. Tahallul (Rasur oder Kürzen)",
+      "subtitle": "Abschluss der Umrah",
+      "summary": "Männer rasieren oder kürzen das gesamte Haar; Frauen kürzen eine Fingerkuppenlänge.",
+      "landmarkLabel": "Umrah vollendet"
+    }
+  },
+  "landmarks": {
+    "blackStone": "Schwarzer Stein (Start / Ziel)",
+    "yemeniCorner": "Jemenitische Ecke",
+    "hijrIsmail": "Hijr Ismail (Außen vorbeigehen)",
+    "maqamIbrahim": "Maqam Ibrahim",
+    "zamzam": "Zamzam-Wasser",
+    "safa": "Berg Safa (Start)",
+    "marwa": "Berg Marwa (Ziel)",
+    "greenZone": "Bereich der grünen Lichter",
+    "compassToMakkah": "Richtung Mekka"
+  },
+  "saiDirection": {
+    "safaToMarwa": "Strecke {n}: Safa → Marwa",
+    "marwaToSafa": "Strecke {n}: Marwa → Safa"
+  },
+  "content": {
+    "ihramChecklist": {
+      "ghusl": "Ghusl (rituelle Waschung) vor dem Ihram (Sunnah)",
+      "perfume": "Parfüm nur auf den Körper, nicht auf das Ihram-Tuch (Männer)",
+      "attire": "Izar & Rida (Männer) / schlichte Kleidung ohne Niqab oder Handschuhe (Frauen)",
+      "intention": "Absicht am Miqat: „Labbayka Allahumma Umrah“"
+    },
+    "talbiyah": {
+      "translation": "Hier bin ich, o Allah, für die Umrah. Du hast keinen Partner. Alles Lob, alle Gnade und Herrschaft gehören Dir.",
+      "source": "Sahih Al-Bukhari (1549) • Sahih Muslim (1184)",
+      "gradeBadge": "Muttafaqun Alayh"
+    },
+    "ghuslCitation": {
+      "translation": "Waschung und Parfümierung vor dem Ihram sind in der authentischen Sunnah überliefert.",
+      "source": "Sahih Al-Bukhari (271) • Sahih Muslim (1189)",
+      "gradeBadge": "Sahih"
+    },
+    "enterMasjidDua": {
+      "translation": "Mit dem rechten Fuß eintreten: „Im Namen Allahs... O Allah, öffne mir die Tore Deiner Barmherzigkeit.“",
+      "source": "Sahih Muslim (713) • Sahih Al-Bukhari (168)",
+      "gradeBadge": "Sahih"
+    },
+    "yemeniToBlackStoneDua": {
+      "translation": "„Unser Herr, gib uns im Diesseits Gutes und im Jenseits Gutes und bewahre uns vor der Strafe des Feuers.“ (Koran 2:201)",
+      "source": "Koran (2:201) • Authentische Praxis zwischen den beiden Ecken",
+      "gradeBadge": "Koran & Sunnah"
+    },
+    "tawafAlerts": {
+      "ramlIdtibaMale": "Sunnah für Männer (Runden 1–3): Idtiba’ (rechte Schulter frei) & Raml (zügiger Schritt).",
+      "normalPaceAlert": "Runden 4–7: Gehen Sie ruhig und andächtig mit Dhikr und Bittgebeten.",
+      "hijrIsmailReminder": "Wichtige Regel: Hijr Ismail gehört zur Kaaba; gehen Sie stets außen herum (Bukhari 1584).",
+      "noFixedDuaNote": "Sunnah-Hinweis: Es gibt kein festgelegtes Dua pro Runde; beten Sie aufrichtig aus dem Herzen.",
+      "doubtRule": "Gewissheitsprinzip: Bei Zweifel zwischen 3 oder 4 Runden die sichere kleinere Zahl (3) wählen (Muslim 571)."
+    },
+    "maqamAndZamzam": {
+      "surahRef": "Sure Al-Baqara (2:125) • Sahih Muslim (1218)",
+      "prayerNote": "Beten Sie 2 Rak’at hinter Maqam Ibrahim (auch weiter hinten bei Gedränge): Al-Kafirun und Al-Ikhlas.",
+      "zamzamHadith": {
+        "translation": "„Wahrlich, es ist gesegnet und eine nährende Speise.“ (Muslim 2473). Der Prophet ﷺ trank Zamzam nach dem Tawaf (Bukhari 1635).",
+        "source": "Sahih Muslim (2473) • Sahih Al-Bukhari (1635)",
+        "gradeBadge": "Sahih"
+      }
+    },
+    "saiContent": {
+      "safaDua": {
+        "translation": "Auf Safa & Marwa: Zur Qibla wenden, 3× Allahu Akbar sprechen, diesen Dhikr lesen und 3× Dua machen.",
+        "source": "Sahih Muslim (1218) • Hadith von Jabir ibn Abdillah",
+        "gradeBadge": "Sahih Muslim"
+      },
+      "greenLightsMaleAlert": "Grüne-Lichter-Zone: Für Männer ist leichtes Joggen zwischen den grünen Markierungen Sunnah.",
+      "greenLightsFemaleAlert": "Grüne-Lichter-Zone: Frauen gehen in ihrem normalen, ruhigen Tempo."
+    },
+    "tahallulContent": {
+      "citation": {
+        "translation": "Der Prophet ﷺ bat 3× um Vergebung für jene, die rasieren, und 1× für jene, die kürzen. Frauen kürzen eine Fingerkuppenlänge.",
+        "source": "Sahih Al-Bukhari (1727) • Sahih Muslim (1301)",
+        "gradeBadge": "Muttafaqun Alayh"
+      }
+    },
+    "ihramProhibitions": [
+      "Haare entfernen oder Nägel schneiden.",
+      "Parfüm nach dem Eintritt in den Ihram verwenden.",
+      "Männer: genähte, enganliegende Kleidung tragen.",
+      "Männer: Kopf bedecken; Frauen: Niqab oder Handschuhe tragen.",
+      "Eheliche Intimität, Ehevertrag, Streit und sündige Rede.",
+      "Landtiere jagen oder Pflanzen des Haram beschädigen."
+    ],
+    "emergencyTips": [
+      {
+        "title": "Fundsachen & Treffpunkte",
+        "body": "Merken Sie sich Ihre Eingangs-Tornummer (z. B. Tor 79). Fundbüros befinden sich rund um die Außenhöfe."
+      },
+      {
+        "title": "Rollstühle & Elektrowagen",
+        "body": "Offizielle Rollstühle und Elektrowagen stehen auf den oberen Ebenen bereit."
+      },
+      {
+        "title": "Flüssigkeit & Sicherheit",
+        "body": "Trinken Sie alle 2 Runden Wasser. Drängeln Sie nicht zum Schwarzen Stein; Winken aus der Ferne mit Takbir ist Sunnah (Bukhari 1612)."
+      }
+    ]
+  },
+  "audioTracks": {
+    "talbiyah": "Prophetische Talbiyah",
+    "enter_masjid": "Eingangs-Dua für Al-Masjid Al-Haram",
+    "yemeni_dua": "Dua der Jemenitischen Ecke",
+    "maqam_ibrahim": "Vers von Maqam Ibrahim",
+    "safa_marwa": "Rezitation von Safa & Marwa",
+    "lap_chime": "Runden-Signalton"
+  }
+}

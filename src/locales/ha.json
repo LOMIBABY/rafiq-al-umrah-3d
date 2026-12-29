@@ -1,0 +1,202 @@
+{
+  "ui": {
+    "appName": "Rafiq Al-Umrah 3D",
+    "appTagline": "Jagorar Umrah ta 3D mataki-mataki bisa Sunnar Annabi ﷺ ingantacciya",
+    "startUmrah": "Fara Umrah",
+    "resumeSession": "Ci gaba daga inda ka tsaya",
+    "chooseLanguage": "Zaɓi Harshe",
+    "genderLabel": "Daidaita Hukunce-hukuncen Fiqhu",
+    "brother": "Mahajjaci (Namiji)",
+    "sister": "Mahajjaciya (Mace)",
+    "makkahTime": "Lokacin Makka",
+    "themeAuto": "Na kanta",
+    "themeNight": "Dare",
+    "themeDay": "Rana",
+    "batterySaver": "Ajiye Baturi (Haram)",
+    "highVisuals": "Ingancin 3D Mai Girma",
+    "inspect3D": "Duban 3D",
+    "previousStep": "Baya",
+    "nextStep": "Mataki na Gaba",
+    "lapCompletedTap": "An Kammala Zagaye",
+    "doubtButton": "Tabbatar da Adadin Zagaye",
+    "ihramProhibitionsBtn": "Abubuwan da Aka Haramta a Ihrami",
+    "companionBtn": "Jagora da Aiki ba tare da Intanet ba",
+    "downloadOfflineAudio": "Ajiye Dukkan Sautuna don Amfani ba tare da Intanet ba",
+    "offlineReady": "A Shirye don Aiki ba tare da Intanet a Haram ba",
+    "downloading": "Ana ajiyewa...",
+    "minimizePanel": "Kalli Yanayin 3D",
+    "expandPanel": "Nuna Jagora",
+    "rulingRukn": "Rukuni",
+    "rulingWajib": "Wajibi",
+    "rulingSunnah": "Sunna",
+    "playAudio": "Saurara",
+    "pauseAudio": "Tsaya",
+    "loopLabel": "Maimaita",
+    "resetUmrah": "Fara Sabuwar Umrah",
+    "shareCompletion": "Raba Labarin Kammalawa",
+    "taqabbalAllah": "Allah Ya karɓi Umranku kuma Ya gafarta zunubanku",
+    "greenLightsToggle": "Ina Yankin Fitilun Kore",
+    "hydrationAlert": "Tunatarwa: Ku sha ruwa lokaci zuwa lokaci don guje wa gajiya.",
+    "audioModeSpeechFallback": "Karatu na Kai Tsaye",
+    "tabAudioPwa": "Sauti da Offline",
+    "tabProhibitions": "Haramcin Ihrami",
+    "tabHaramTips": "Shawarwarin Haram",
+    "volumeLabel": "Ƙarfi",
+    "speedLabel": "Gudu",
+    "autoPlayLabel": "Kunna addu'a kai tsaye a kowane mataki",
+    "audioFilesHeading": "Fayilolin MP3 /public/audio/ (tare da madadin murya):",
+    "capacitorHeading": "Haɗin Manhajar Wayar Hannu Capacitor",
+    "minutesUnit": "minti",
+    "webglFallbackTitle": "Yanayin Jagora (Ba tare da 3D ba)",
+    "webglFallbackDesc": "Ba a iya kunna 3D a wannan burauzar ba, amma dukkan ƙidaya, addu'o'i, da sautuna suna aiki."
+  },
+  "stages": {
+    "welcome": {
+      "title": "Rafiq Al-Umrah 3D",
+      "subtitle": "Ɗakin Allah Mai Tsarki",
+      "summary": "Shirya ruhinka don Umrah mataki-mataki",
+      "landmarkLabel": "Ka'aba Mai Tsarki"
+    },
+    "ihram": {
+      "title": "1. Ihrami da Miqati",
+      "subtitle": "Niyyar Umrah da Talbiyah",
+      "summary": "Yin wanka (Ghusl), shafa turare a jiki (maza), sanya tufafin Ihrami, da ɗaura niyya a Miqati.",
+      "landmarkLabel": "Kamfas na Miqati zuwa Makka"
+    },
+    "masjid": {
+      "title": "2. Shiga Masallacin Harami",
+      "subtitle": "Natsuwa da Addu'ar Shiga Masallaci",
+      "summary": "Shiga da ƙafar dama cikin natsuwa tare da karanta addu'ar shiga masallaci.",
+      "landmarkLabel": "Filin Dawafi da Ka'aba"
+    },
+    "tawaf": {
+      "title": "3. Dawafi (Zagaye 7)",
+      "subtitle": "Zagaye 7 daga Hajarul Aswad",
+      "summary": "Ka sanya Ka'aba a gefenka na hagu kuma ka zagaya ta wajen Hijr Ismail har zagaye 7.",
+      "landmarkLabel": "Hajarul Aswad • Rukunul Yamani • Hijr Ismail"
+    },
+    "maqam": {
+      "title": "4. Maqamu Ibrahim da Ruwan Zamzam",
+      "subtitle": "Raka'a 2 bayan Dawafi da shan Zamzam",
+      "summary": "Yi raka'a 2 a bayan Maqamu Ibrahim (Al-Kafirun da Al-Ikhlas), sannan ka sha Zamzam.",
+      "landmarkLabel": "Maqamu Ibrahim"
+    },
+    "sai": {
+      "title": "5. Sa'ayi: Safa da Marwa (Zagaye 7)",
+      "subtitle": "Farawa a Safa da ƙarewa a Marwa",
+      "summary": "Daga Safa zuwa Marwa zagaye 1 ne, dawowa zagaye 2, har zagaye na 7 a Marwa.",
+      "landmarkLabel": "Mas'a • Safa • Fitilun Kore • Marwa"
+    },
+    "tahallul": {
+      "title": "6. Aski ko Rage Gashi (Tahallul)",
+      "subtitle": "Kammala Ayyukan Umrah",
+      "summary": "Maza su aske ko su rage dukkan gashin kai; mata su yanke gwargwadon gaɓar yatsa.",
+      "landmarkLabel": "An Kammala Umrah"
+    }
+  },
+  "landmarks": {
+    "blackStone": "Hajarul Aswad (Farawa / Ƙarewa)",
+    "yemeniCorner": "Rukunul Yamani",
+    "hijrIsmail": "Hijr Ismail (Zagaya ta Waje)",
+    "maqamIbrahim": "Maqamu Ibrahim",
+    "zamzam": "Ruwan Zamzam",
+    "safa": "Dutsen Safa (Farawa)",
+    "marwa": "Dutsen Marwa (Ƙarewa)",
+    "greenZone": "Yankin Fitilun Kore",
+    "compassToMakkah": "Alkiblar Makka"
+  },
+  "saiDirection": {
+    "safaToMarwa": "Zagaye {n}: Safa → Marwa",
+    "marwaToSafa": "Zagaye {n}: Marwa → Safa"
+  },
+  "content": {
+    "ihramChecklist": {
+      "ghusl": "Wanka (Ghusl) kafin Ihrami (Sunna)",
+      "perfume": "Shafa turare a jiki kawai, ba a tufafin Ihrami ba (maza)",
+      "attire": "Izar da Rida (maza) / tufafi masu suturta jiki ba tare da nikabi ko safar hannu ba (mata)",
+      "intention": "Niyya a Miqati: «Labbayka Allahumma Umrah»"
+    },
+    "talbiyah": {
+      "translation": "Ga ni nan ya Allah, domin Umrah. Ba Ka da abokin tarayya. Dukkan yabo, ni'ima da mulki naka ne.",
+      "source": "Sahih Al-Bukhari (1549) • Sahih Muslim (1184)",
+      "gradeBadge": "Muttafaqun Alayh"
+    },
+    "ghuslCitation": {
+      "translation": "Wanka da shafa turare kafin ɗaura niyyar Ihrami sunna ce tabbatacciya.",
+      "source": "Sahih Al-Bukhari (271) • Sahih Muslim (1189)",
+      "gradeBadge": "Sahih"
+    },
+    "enterMasjidDua": {
+      "translation": "Shiga da ƙafar dama: «Da sunan Allah... Ya Allah, ka buɗe mini ƙofofin rahamarKa.»",
+      "source": "Sahih Muslim (713) • Sahih Al-Bukhari (168)",
+      "gradeBadge": "Sahih"
+    },
+    "yemeniToBlackStoneDua": {
+      "translation": "«Ya Ubangijinmu, ka ba mu kyakkyawa a duniya da kyakkyawa a lahira, kuma ka tsare mu daga azabar wuta.» (Al-Baqarah 2:201)",
+      "source": "Al-Qur'ani (2:201) • Sunna tsakanin rukunoni biyu",
+      "gradeBadge": "Al-Qur'ani da Sunna"
+    },
+    "tawafAlerts": {
+      "ramlIdtibaMale": "Sunna ga Maza (Zagaye 1–3): Idtiba' (buɗe kafaɗar dama) da Raml (tafiya da sauri).",
+      "normalPaceAlert": "Zagaye 4–7: Ku yi tafiya cikin natsuwa tare da zikiri da addu'a.",
+      "hijrIsmailReminder": "Muhimmin Hukunci: Hijr Ismail yana cikin Ka'aba; a koyaushe a zagaya ta wajensa (Bukhari 1584).",
+      "noFixedDuaNote": "Bayanin Sunna: Babu takamaiman addu'a guda ɗaya ga kowane zagaye; ku roƙi Allah da zuciya ɗaya.",
+      "doubtRule": "Ka'idar Tabbaci: Idan kun yi kokwanto tsakanin zagaye 3 ko 4, ku gina a kan mafi ƙaranci tabbatacce (3) (Muslim 571)."
+    },
+    "maqamAndZamzam": {
+      "surahRef": "Suratul Baqarah (2:125) • Sahih Muslim (1218)",
+      "prayerNote": "Yi raka'a 2 bayan Maqamu Ibrahim (ko a baya don guje wa cunkoso): Al-Kafirun da Al-Ikhlas.",
+      "zamzamHadith": {
+        "translation": "«Hakika ruwan Zamzam mai albarka ne kuma abinci ne mai ƙoshi.» (Muslim 2473). Annabi ﷺ ya sha Zamzam bayan Dawafi (Bukhari 1635).",
+        "source": "Sahih Muslim (2473) • Sahih Al-Bukhari (1635)",
+        "gradeBadge": "Sahih"
+      }
+    },
+    "saiContent": {
+      "safaDua": {
+        "translation": "A Safa da Marwa: Ku fuskanci Alƙibla, ku yi Kabbara sau 3, ku karanta wannan zikiri sannan ku yi addu'a sau 3.",
+        "source": "Sahih Muslim (1218) • Hadisin Jabir bin Abdillah",
+        "gradeBadge": "Sahih Muslim"
+      },
+      "greenLightsMaleAlert": "Yankin Fitilun Kore: Sunna ce ga maza su yi sassarfa tsakanin alamomin kore idan babu cunkoso.",
+      "greenLightsFemaleAlert": "Yankin Fitilun Kore: Mata su yi tafiya a hankali kamar yadda suka saba."
+    },
+    "tahallulContent": {
+      "citation": {
+        "translation": "Annabi ﷺ ya yi addu'ar gafara sau 3 ga masu aski da sau 1 ga masu rage gashi. Mata su yanke gwargwadon gaɓar yatsa.",
+        "source": "Sahih Al-Bukhari (1727) • Sahih Muslim (1301)",
+        "gradeBadge": "Muttafaqun Alayh"
+      }
+    },
+    "ihramProhibitions": [
+      "Aske gashi ko yanke farce.",
+      "Shafa turare bayan ɗaura niyyar Ihrami.",
+      "Maza: sanya tufafi masu ɗinki (riga, wando, safa).",
+      "Maza: rufe kai; mata: sanya nikabi ko safar hannu.",
+      "Jima'i, ɗaurin aure, gardama, da munanan kalamai.",
+      "Farautar dabbobin daji ko sare itatuwan Harami."
+    ],
+    "emergencyTips": [
+      {
+        "title": "Kayan da Suka Ɓata da Wuraren Haɗuwa",
+        "body": "Ku riƙe lambar ƙofar da kuka shiga (misali Ƙofa 79). Ofisoshin kayan da suka ɓata suna kewaye da harabar waje."
+      },
+      {
+        "title": "Kujerun Guragu da Motocin Lantarki",
+        "body": "Ana samun kujerun guragu da motocin lantarki na hukuma a benayen sama."
+      },
+      {
+        "title": "Shan Ruwa da Kare Kai a Cunkoso",
+        "body": "Ku sha ruwa bayan kowane zagaye 2. Kada ku tura mutane don sumbatar Hajarul Aswad; nuna shi daga nesa tare da Kabbara Sunna ce (Bukhari 1612)."
+      }
+    ]
+  },
+  "audioTracks": {
+    "talbiyah": "Talbiyar Annabi",
+    "enter_masjid": "Addu'ar Shiga Masallaci",
+    "yemeni_dua": "Addu'ar Rukunul Yamani",
+    "maqam_ibrahim": "Ayar Maqamu Ibrahim",
+    "safa_marwa": "Zikirin Safa da Marwa",
+    "lap_chime": "Sautin Kammala Zagaye"
+  }
+}

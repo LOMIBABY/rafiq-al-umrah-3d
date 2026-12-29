@@ -2,21 +2,20 @@
 
 import React from 'react';
 import { BookOpenCheck, Volume2 } from 'lucide-react';
-import type { AudioTrackId, AuthenticCitation, LanguageCode } from '@/types/umrah';
-import { t } from '@/lib/i18n';
+import type { AudioTrackId, CitationLocaleEntry } from '@/types/umrah';
 import { useAudioStore } from '@/store/useAudioStore';
 
 interface CitationBadgeProps {
-  citation: AuthenticCitation;
-  language: LanguageCode;
+  arabicText?: string;
+  citation: CitationLocaleEntry;
   isDaylight: boolean;
   audioTrack?: AudioTrackId;
   audioLabel?: string;
 }
 
 export function CitationBadge({
+  arabicText,
   citation,
-  language,
   isDaylight,
   audioTrack,
   audioLabel,
@@ -35,14 +34,14 @@ export function CitationBadge({
           : 'border-amber-300/15 bg-emerald-950/60 text-amber-50'
       }`}
     >
-      {citation.arabicText && (
+      {arabicText && (
         <p
           dir="rtl"
           className={`font-uthmani mb-2.5 text-center text-lg leading-loose sm:text-xl ${
             isDaylight ? 'text-emerald-950' : 'text-amber-100'
           }`}
         >
-          {citation.arabicText}
+          {arabicText}
         </p>
       )}
 
@@ -51,7 +50,7 @@ export function CitationBadge({
           isDaylight ? 'text-stone-700' : 'text-emerald-100/85'
         }`}
       >
-        {t(citation.translation, language)}
+        {citation.translation}
       </p>
 
       <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-current/10 pt-2">
@@ -64,9 +63,9 @@ export function CitationBadge({
                 : 'bg-emerald-500/20 text-emerald-300'
             }`}
           >
-            {t(citation.gradeBadge, language)}
+            {citation.gradeBadge}
           </span>
-          <span className="opacity-75">{t(citation.source, language)}</span>
+          <span className="opacity-75">{citation.source}</span>
         </div>
 
         {audioTrack && (

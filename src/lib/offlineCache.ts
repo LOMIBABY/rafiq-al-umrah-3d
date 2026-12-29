@@ -1,6 +1,6 @@
 'use client';
 
-import { AUDIO_TRACKS } from '@/data/umrahContent';
+import { AUDIO_TRACK_ASSETS } from '@/data/authenticTexts';
 import type { AudioTrackId } from '@/types/umrah';
 
 export const AUDIO_CACHE_NAME = 'rafiq-umrah-audio-v1';
@@ -11,7 +11,7 @@ export async function downloadAllAudioForOffline(): Promise<{
   totalCount: number;
   shellCached: boolean;
 }> {
-  const trackEntries = Object.values(AUDIO_TRACKS) as Array<{
+  const trackEntries = Object.values(AUDIO_TRACK_ASSETS) as Array<{
     id: AudioTrackId;
     filename: string;
   }>;

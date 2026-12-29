@@ -1,72 +1,28 @@
 'use client';
 
-import React, { useMemo, useRef } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Html } from '@react-three/drei';
 import * as THREE from 'three';
 import type { HaramTextures } from './proceduralTextures';
-import type { LanguageCode, PerformanceMode, UmrahStageId } from '@/types/umrah';
-import { t } from '@/lib/i18n';
+import type { LocaleDictionary, PerformanceMode, UmrahStageId } from '@/types/umrah';
 
 interface KaabaComplexProps {
   textures: HaramTextures;
   currentStage: UmrahStageId;
   tawafLap: number;
   tawafCompleted: boolean;
-  language: LanguageCode;
+  locale: LocaleDictionary;
   performanceMode: PerformanceMode;
   isDaylight: boolean;
 }
-
-const LABELS = {
-  blackStone: {
-    ar: 'الحجر الأسود (البداية والنهاية)',
-    en: 'Black Stone (Start / End)',
-    fr: 'Pierre Noire (Départ / Fin)',
-    ur: 'حجرِ اسود (آغاز و اختتام)',
-    id: 'Hajar Aswad (Mulai / Akhir)',
-    tr: 'Hacer-ül Esved (Başlangıç / Bitiş)',
-  },
-  yemeniCorner: {
-    ar: 'الركن اليماني',
-    en: 'Yemeni Corner',
-    fr: 'Coin Yéménite',
-    ur: 'رکنِ یمانی',
-    id: 'Rukun Yamani',
-    tr: 'Rükn-i Yemani',
-  },
-  hijrIsmail: {
-    ar: 'حجر إسماعيل (طُف من خارجه)',
-    en: 'Hijr Ismail (Walk Outside)',
-    fr: 'Hijr Ismail (Passez à l’extérieur)',
-    ur: 'حجرِ اسماعیل (باہر سے طواف)',
-    id: 'Hijr Ismail (Berjalan di Luar)',
-    tr: 'Hicr-i İsmail (Dışından Yürüyün)',
-  },
-  maqamIbrahim: {
-    ar: 'مقام إبراهيم',
-    en: 'Maqam Ibrahim',
-    fr: 'Maqam Ibrahim',
-    ur: 'مقامِ ابراہیم',
-    id: 'Maqam Ibrahim',
-    tr: 'Makam-ı İbrahim',
-  },
-  zamzam: {
-    ar: 'ماء زمزم',
-    en: 'Zamzam Water',
-    fr: 'Eau de Zamzam',
-    ur: 'آبِ زمزم',
-    id: 'Air Zamzam',
-    tr: 'Zemzem Suyu',
-  },
-};
 
 export function KaabaComplex({
   textures,
   currentStage,
   tawafLap,
   tawafCompleted,
-  language,
+  locale,
   performanceMode,
   isDaylight,
 }: KaabaComplexProps) {
@@ -116,6 +72,18 @@ export function KaabaComplex({
     extrude.rotateX(-Math.PI / 2);
     return extrude;
   }, []);
+
+  useEffect(() => {
+    return () => {
+      kaabaMaterials.forEach((mat) => mat.dispose());
+    };
+  }, [kaabaMaterials]);
+
+  useEffect(() => {
+    return () => {
+      hatimGeometry.dispose();
+    };
+  }, [hatimGeometry]);
 
   // Counter-clockwise Tawaf path ring (radius 3.45 clears Hijr Ismail cleanly)
   const tawafRadius = 3.45;
@@ -350,7 +318,7 @@ export function KaabaComplex({
           </mesh>
           <Html position={[0, 1.05, 0]} center distanceFactor={10}>
             <div className="pointer-events-none whitespace-nowrap rounded-full border border-sky-300/40 bg-slate-950/85 px-2.5 py-1 text-[11px] font-medium text-sky-200 shadow-lg backdrop-blur">
-              {t(LABELS.zamzam, language)}
+              {locale.landmarks.zamzam}
             </div>
           </Html>
         </group>
@@ -361,17 +329,17 @@ export function KaabaComplex({
         <>
           <Html position={[1.55, 1.4, 1.55]} center distanceFactor={11}>
             <div className="pointer-events-none whitespace-nowrap rounded-full border border-emerald-400/50 bg-emerald-950/85 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-200 shadow-md backdrop-blur">
-              {t(LABELS.blackStone, language)} ({tawafLap}/7)
+              {locale.landmarks.blackStone} ({tawafLap}/7)
             </div>
           </Html>
           <Html position={[-1.55, 1.35, 1.55]} center distanceFactor={11}>
             <div className="pointer-events-none whitespace-nowrap rounded-full border border-amber-400/50 bg-amber-950/85 px-2.5 py-0.5 text-[10px] font-semibold text-amber-200 shadow-md backdrop-blur">
-              {t(LABELS.yemeniCorner, language)}
+              {locale.landmarks.yemeniCorner}
             </div>
           </Html>
           <Html position={[0, 0.9, -2.55]} center distanceFactor={11}>
             <div className="pointer-events-none whitespace-nowrap rounded-full border border-orange-400/50 bg-stone-950/85 px-2.5 py-0.5 text-[10px] font-semibold text-orange-200 shadow-md backdrop-blur">
-              {t(LABELS.hijrIsmail, language)}
+              {locale.landmarks.hijrIsmail}
             </div>
           </Html>
         </>
@@ -380,7 +348,7 @@ export function KaabaComplex({
       {currentStage === 'maqam' && (
         <Html position={[3.6, 1.45, 0.4]} center distanceFactor={9}>
           <div className="pointer-events-none whitespace-nowrap rounded-full border border-amber-400/50 bg-stone-950/85 px-3 py-1 text-[11px] font-semibold text-amber-200 shadow-lg backdrop-blur">
-            {t(LABELS.maqamIbrahim, language)}
+            {locale.landmarks.maqamIbrahim}
           </div>
         </Html>
       )}

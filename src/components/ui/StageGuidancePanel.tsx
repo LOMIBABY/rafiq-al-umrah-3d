@@ -20,13 +20,12 @@ import {
 } from 'lucide-react';
 import { useUmrahStore, type IhramChecklistState } from '@/store/useUmrahStore';
 import { useAudioStore } from '@/store/useAudioStore';
-import { AUTHENTIC_CONTENT, STAGES } from '@/data/umrahContent';
-import { UI_STRINGS } from '@/data/translations';
+import { AUTHENTIC_ARABIC_TEXTS, STAGE_META } from '@/data/authenticTexts';
 import {
   formatLocalizedNumber,
-  getDirection,
-  t,
+  formatTemplate,
   triggerHaptic,
+  useLocale,
 } from '@/lib/i18n';
 import { CitationBadge } from './CitationBadge';
 
@@ -42,7 +41,7 @@ export function StageGuidancePanel({
   const [collapsed, setCollapsed] = useState(false);
   const [copiedShare, setCopiedShare] = useState(false);
 
-  const language = useUmrahStore((s) => s.language);
+  const { locale, language, dir } = useLocale();
   const currentStage = useUmrahStore((s) => s.currentStage);
   const gender = useUmrahStore((s) => s.gender);
   const ihramChecklist = useUmrahStore((s) => s.ihramChecklist);
@@ -70,15 +69,16 @@ export function StageGuidancePanel({
 
   if (currentStage === 'welcome') return null;
 
-  const stage = STAGES[currentStage];
-  const isRtl = getDirection(language) === 'rtl';
+  const stageMeta = STAGE_META[currentStage];
+  const stageLocale = locale.stages[currentStage];
+  const isRtl = dir === 'rtl';
 
   const rulingBadgeText =
-    stage.ruling === 'rukn'
-      ? t(UI_STRINGS.rulingRukn, language)
-      : stage.ruling === 'wajib'
-      ? t(UI_STRINGS.rulingWajib, language)
-      : t(UI_STRINGS.rulingSunnah, language);
+    stageMeta.ruling === 'rukn'
+      ? locale.ui.rulingRukn
+      : stageMeta.ruling === 'wajib'
+      ? locale.ui.rulingWajib
+      : locale.ui.rulingSunnah;
 
   const handleTawafTap = () => {
     triggerHaptic([35, 25, 35]);
@@ -93,35 +93,12 @@ export function StageGuidancePanel({
   };
 
   const isOddSai = saiLap % 2 === 1;
-  const saiDirectionLabel = (() => {
-    const num = formatLocalizedNumber(saiLap, language);
-    if (language === 'ar') {
-      return isOddSai
-        ? `الشوط ${num}: من الصفا إلى المروة`
-        : `الشوط ${num}: من المروة إلى الصفا`;
-    }
-    if (language === 'fr') {
-      return isOddSai
-        ? `Parcours ${num} : Safa → Marwa`
-        : `Parcours ${num} : Marwa → Safa`;
-    }
-    if (language === 'ur') {
-      return isOddSai
-        ? `چکر ${num}: صفا سے مروہ`
-        : `چکر ${num}: مروہ سے صفا`;
-    }
-    if (language === 'id') {
-      return isOddSai
-        ? `Putaran ${num}: Shafa → Marwah`
-        : `Putaran ${num}: Marwah → Shafa`;
-    }
-    if (language === 'tr') {
-      return isOddSai
-        ? `${num}. Şavt: Safa → Merve`
-        : `${num}. Şavt: Merve → Safa`;
-    }
-    return isOddSai ? `Lap ${num}: Safa → Marwa` : `Lap ${num}: Marwa → Safa`;
-  })();
+  const saiDirectionLabel = formatTemplate(
+    isOddSai
+      ? locale.saiDirection.safaToMarwa
+      : locale.saiDirection.marwaToSafa,
+    formatLocalizedNumber(saiLap, language)
+  );
 
   const elapsedMinutes =
     sessionStartTime && sessionEndTime
@@ -129,14 +106,11 @@ export function StageGuidancePanel({
       : 45;
 
   const handleShare = async () => {
-    const shareText = `${t(UI_STRINGS.taqabbalAllah, language)} — ${t(
-      UI_STRINGS.appName,
-      language
-    )}`;
+    const shareText = `${locale.ui.taqabbalAllah} — ${locale.ui.appName}`;
     if (typeof navigator !== 'undefined' && navigator.share) {
       try {
         await navigator.share({
-          title: t(UI_STRINGS.appName, language),
+          title: locale.ui.appName,
           text: shareText,
         });
         return;
@@ -171,9 +145,9 @@ export function StageGuidancePanel({
             <div className="flex flex-wrap items-center gap-2">
               <span
                 className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase ${
-                  stage.ruling === 'rukn'
+                  stageMeta.ruling === 'rukn'
                     ? 'bg-amber-500 text-stone-950'
-                    : stage.ruling === 'wajib'
+                    : stageMeta.ruling === 'wajib'
                     ? 'bg-emerald-500 text-stone-950'
                     : 'bg-sky-500/25 text-sky-300'
                 }`}
@@ -181,7 +155,7 @@ export function StageGuidancePanel({
                 {rulingBadgeText}
               </span>
               <span className="text-[11px] font-medium opacity-70">
-                {t(stage.landmarkLabel, language)}
+                {stageLocale.landmarkLabel}
               </span>
             </div>
             <h2
@@ -189,7 +163,7 @@ export function StageGuidancePanel({
                 isDaylight ? 'text-emerald-950' : 'text-amber-100'
               }`}
             >
-              {t(stage.title, language)}
+              {stageLocale.title}
             </h2>
           </div>
 
@@ -201,12 +175,12 @@ export function StageGuidancePanel({
             {collapsed ? (
               <>
                 <ChevronUp className="h-3.5 w-3.5" />
-                <span>{t(UI_STRINGS.expandPanel, language)}</span>
+                <span>{locale.ui.expandPanel}</span>
               </>
             ) : (
               <>
                 <ChevronDown className="h-3.5 w-3.5" />
-                <span>{t(UI_STRINGS.minimizePanel, language)}</span>
+                <span>{locale.ui.minimizePanel}</span>
               </>
             )}
           </button>
@@ -223,7 +197,7 @@ export function StageGuidancePanel({
               className="max-h-[54vh] overflow-y-auto px-4 pb-4 sm:px-5"
             >
               <p className="mb-3 text-xs leading-relaxed opacity-85 sm:text-sm">
-                {t(stage.summary, language)}
+                {stageLocale.summary}
               </p>
 
               {/* STAGE 1: IHRAM & MIQAT */}
@@ -232,7 +206,7 @@ export function StageGuidancePanel({
                   <div className="grid gap-2 sm:grid-cols-2">
                     {(
                       Object.keys(
-                        AUTHENTIC_CONTENT.ihramChecklistLabels
+                        locale.content.ihramChecklist
                       ) as Array<keyof IhramChecklistState>
                     ).map((key) => {
                       const checked = ihramChecklist[key];
@@ -255,28 +229,22 @@ export function StageGuidancePanel({
                           ) : (
                             <Circle className="mt-0.5 h-4 w-4 shrink-0 opacity-45" />
                           )}
-                          <span>
-                            {t(
-                              AUTHENTIC_CONTENT.ihramChecklistLabels[key],
-                              language
-                            )}
-                          </span>
+                          <span>{locale.content.ihramChecklist[key]}</span>
                         </button>
                       );
                     })}
                   </div>
 
                   <CitationBadge
-                    citation={AUTHENTIC_CONTENT.talbiyah}
-                    language={language}
+                    arabicText={AUTHENTIC_ARABIC_TEXTS.talbiyah}
+                    citation={locale.content.talbiyah}
                     isDaylight={isDaylight}
                     audioTrack="talbiyah"
-                    audioLabel={t(UI_STRINGS.playAudio, language)}
+                    audioLabel={locale.ui.playAudio}
                   />
 
                   <CitationBadge
-                    citation={AUTHENTIC_CONTENT.ghuslCitation}
-                    language={language}
+                    citation={locale.content.ghuslCitation}
                     isDaylight={isDaylight}
                   />
 
@@ -286,7 +254,7 @@ export function StageGuidancePanel({
                     className="flex w-full items-center justify-center gap-2 rounded-2xl border border-amber-400/40 bg-amber-500/15 px-4 py-2.5 text-xs font-bold text-amber-300 transition hover:bg-amber-500/25 active:scale-[0.98]"
                   >
                     <ShieldAlert className="h-4 w-4" />
-                    <span>{t(UI_STRINGS.ihramProhibitionsBtn, language)}</span>
+                    <span>{locale.ui.ihramProhibitionsBtn}</span>
                   </button>
                 </div>
               )}
@@ -295,11 +263,11 @@ export function StageGuidancePanel({
               {currentStage === 'masjid' && (
                 <div className="space-y-3">
                   <CitationBadge
-                    citation={AUTHENTIC_CONTENT.enterMasjidDua}
-                    language={language}
+                    arabicText={AUTHENTIC_ARABIC_TEXTS.enterMasjidDua}
+                    citation={locale.content.enterMasjidDua}
                     isDaylight={isDaylight}
                     audioTrack="enter_masjid"
-                    audioLabel={t(UI_STRINGS.playAudio, language)}
+                    audioLabel={locale.ui.playAudio}
                   />
                 </div>
               )}
@@ -321,7 +289,7 @@ export function StageGuidancePanel({
                     >
                       <div>
                         <div className="text-base font-extrabold sm:text-lg">
-                          {t(UI_STRINGS.lapCompletedTap, language)}
+                          {locale.ui.lapCompletedTap}
                         </div>
                         <div className="text-xs font-semibold opacity-80">
                           {tawafCompleted ? '7 / 7 ✓' : `${tawafLap} / 7`}
@@ -338,7 +306,7 @@ export function StageGuidancePanel({
                       className="flex items-center justify-center gap-1.5 rounded-2xl border border-current/20 px-3.5 py-3 text-xs font-bold transition hover:bg-white/10 active:scale-95"
                     >
                       <HelpCircle className="h-4 w-4 text-amber-400" />
-                      <span>{t(UI_STRINGS.doubtButton, language)}</span>
+                      <span>{locale.ui.doubtButton}</span>
                     </button>
                   </div>
 
@@ -346,7 +314,7 @@ export function StageGuidancePanel({
                   {showDoubtHelper && (
                     <div className="rounded-2xl border border-amber-400/35 bg-amber-500/10 p-3 text-xs">
                       <p className="mb-2 leading-relaxed">
-                        {t(AUTHENTIC_CONTENT.tawafAlerts.doubtRule, language)}
+                        {locale.content.tawafAlerts.doubtRule}
                       </p>
                       <div className="flex flex-wrap gap-1.5">
                         {[1, 2, 3, 4, 5, 6, 7].map((num) => (
@@ -372,22 +340,14 @@ export function StageGuidancePanel({
                     {gender === 'male' && tawafLap <= 3 && (
                       <div className="flex items-start gap-2 rounded-xl border border-emerald-400/35 bg-emerald-500/15 p-2.5">
                         <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
-                        <span>
-                          {t(
-                            AUTHENTIC_CONTENT.tawafAlerts.ramlIdtibaMale,
-                            language
-                          )}
-                        </span>
+                        <span>{locale.content.tawafAlerts.ramlIdtibaMale}</span>
                       </div>
                     )}
                     {(gender === 'female' || tawafLap >= 4) && (
                       <div className="flex items-start gap-2 rounded-xl border border-current/10 bg-black/10 p-2.5">
                         <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
                         <span>
-                          {t(
-                            AUTHENTIC_CONTENT.tawafAlerts.normalPaceAlert,
-                            language
-                          )}
+                          {locale.content.tawafAlerts.normalPaceAlert}
                         </span>
                       </div>
                     )}
@@ -396,32 +356,29 @@ export function StageGuidancePanel({
                     {tawafLap % 2 === 0 && (
                       <div className="flex items-start gap-2 rounded-xl border border-sky-400/35 bg-sky-500/15 p-2.5">
                         <Droplets className="mt-0.5 h-4 w-4 shrink-0 text-sky-400" />
-                        <span>{t(UI_STRINGS.hydrationAlert, language)}</span>
+                        <span>{locale.ui.hydrationAlert}</span>
                       </div>
                     )}
 
                     <div className="flex items-start gap-2 rounded-xl border border-orange-400/35 bg-orange-500/15 p-2.5">
                       <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-orange-400" />
                       <span>
-                        {t(
-                          AUTHENTIC_CONTENT.tawafAlerts.hijrIsmailReminder,
-                          language
-                        )}
+                        {locale.content.tawafAlerts.hijrIsmailReminder}
                       </span>
                     </div>
                   </div>
 
                   {/* Yemeni Corner to Black Stone Dua */}
                   <CitationBadge
-                    citation={AUTHENTIC_CONTENT.yemeniToBlackStoneDua}
-                    language={language}
+                    arabicText={AUTHENTIC_ARABIC_TEXTS.yemeniToBlackStoneDua}
+                    citation={locale.content.yemeniToBlackStoneDua}
                     isDaylight={isDaylight}
                     audioTrack="yemeni_dua"
-                    audioLabel={t(UI_STRINGS.playAudio, language)}
+                    audioLabel={locale.ui.playAudio}
                   />
 
                   <p className="rounded-xl border border-current/10 bg-black/10 p-2.5 text-[11px] leading-relaxed opacity-85">
-                    {t(AUTHENTIC_CONTENT.tawafAlerts.noFixedDuaNote, language)}
+                    {locale.content.tawafAlerts.noFixedDuaNote}
                   </p>
                 </div>
               )}
@@ -440,14 +397,14 @@ export function StageGuidancePanel({
                       dir="rtl"
                       className="font-uthmani mb-2 text-center text-xl text-amber-200"
                     >
-                      {AUTHENTIC_CONTENT.maqamAndZamzam.verse}
+                      {AUTHENTIC_ARABIC_TEXTS.maqamVerse}
                     </p>
                     <p className="text-xs leading-relaxed opacity-85">
-                      {t(AUTHENTIC_CONTENT.maqamAndZamzam.prayerNote, language)}
+                      {locale.content.maqamAndZamzam.prayerNote}
                     </p>
                     <div className="mt-2 flex items-center justify-between border-t border-current/10 pt-2 text-[11px]">
                       <span className="opacity-75">
-                        {t(AUTHENTIC_CONTENT.maqamAndZamzam.surahRef, language)}
+                        {locale.content.maqamAndZamzam.surahRef}
                       </span>
                       <button
                         type="button"
@@ -455,14 +412,14 @@ export function StageGuidancePanel({
                         className="inline-flex items-center gap-1 rounded-full bg-amber-500/20 px-3 py-1 font-semibold text-amber-300 hover:bg-amber-500/30"
                       >
                         <Volume2 className="h-3.5 w-3.5" />
-                        <span>{t(UI_STRINGS.playAudio, language)}</span>
+                        <span>{locale.ui.playAudio}</span>
                       </button>
                     </div>
                   </div>
 
                   <CitationBadge
-                    citation={AUTHENTIC_CONTENT.maqamAndZamzam.zamzamHadith}
-                    language={language}
+                    arabicText={AUTHENTIC_ARABIC_TEXTS.zamzamHadith}
+                    citation={locale.content.maqamAndZamzam.zamzamHadith}
                     isDaylight={isDaylight}
                   />
                 </div>
@@ -489,7 +446,7 @@ export function StageGuidancePanel({
                     >
                       <div>
                         <div className="text-base font-extrabold sm:text-lg">
-                          {t(UI_STRINGS.lapCompletedTap, language)}
+                          {locale.ui.lapCompletedTap}
                         </div>
                         <div className="text-xs font-semibold opacity-80">
                           {saiCompleted ? '7 / 7 ✓' : `${saiLap} / 7`}
@@ -509,7 +466,7 @@ export function StageGuidancePanel({
                           : 'border-emerald-400/40 bg-emerald-500/15 text-emerald-300'
                       }`}
                     >
-                      {t(UI_STRINGS.greenLightsToggle, language)}
+                      {locale.ui.greenLightsToggle}
                     </button>
                   </div>
 
@@ -540,22 +497,16 @@ export function StageGuidancePanel({
                     }`}
                   >
                     {gender === 'male'
-                      ? t(
-                          AUTHENTIC_CONTENT.saiContent.greenLightsMaleAlert,
-                          language
-                        )
-                      : t(
-                          AUTHENTIC_CONTENT.saiContent.greenLightsFemaleAlert,
-                          language
-                        )}
+                      ? locale.content.saiContent.greenLightsMaleAlert
+                      : locale.content.saiContent.greenLightsFemaleAlert}
                   </div>
 
                   <CitationBadge
-                    citation={AUTHENTIC_CONTENT.saiContent.safaDua}
-                    language={language}
+                    arabicText={AUTHENTIC_ARABIC_TEXTS.safaDua}
+                    citation={locale.content.saiContent.safaDua}
                     isDaylight={isDaylight}
                     audioTrack="safa_marwa"
-                    audioLabel={t(UI_STRINGS.playAudio, language)}
+                    audioLabel={locale.ui.playAudio}
                   />
                 </div>
               )}
@@ -568,16 +519,17 @@ export function StageGuidancePanel({
                       dir="rtl"
                       className="font-uthmani text-xl font-bold text-amber-200 sm:text-2xl"
                     >
-                      {t(UI_STRINGS.taqabbalAllah, language)}
+                      {locale.ui.taqabbalAllah}
                     </p>
                     <p className="mt-1 text-xs opacity-80">
-                      ⏱ {formatLocalizedNumber(elapsedMinutes, language)} min
+                      ⏱ {formatLocalizedNumber(elapsedMinutes, language)}{' '}
+                      {locale.ui.minutesUnit}
                     </p>
                   </div>
 
                   <CitationBadge
-                    citation={AUTHENTIC_CONTENT.tahallulContent.citation}
-                    language={language}
+                    arabicText={AUTHENTIC_ARABIC_TEXTS.tahallulHadith}
+                    citation={locale.content.tahallulContent.citation}
                     isDaylight={isDaylight}
                   />
 
@@ -589,9 +541,7 @@ export function StageGuidancePanel({
                     >
                       <Share2 className="h-4 w-4" />
                       <span>
-                        {copiedShare
-                          ? '✓'
-                          : t(UI_STRINGS.shareCompletion, language)}
+                        {copiedShare ? '✓' : locale.ui.shareCompletion}
                       </span>
                     </button>
 
@@ -601,7 +551,7 @@ export function StageGuidancePanel({
                       className="flex items-center justify-center gap-2 rounded-2xl border border-current/20 bg-black/20 px-4 py-3 text-xs font-bold transition hover:bg-black/30 active:scale-95"
                     >
                       <RotateCcw className="h-4 w-4" />
-                      <span>{t(UI_STRINGS.resetUmrah, language)}</span>
+                      <span>{locale.ui.resetUmrah}</span>
                     </button>
                   </div>
                 </div>
@@ -619,7 +569,7 @@ export function StageGuidancePanel({
                   ) : (
                     <ArrowLeft className="h-4 w-4" />
                   )}
-                  <span>{t(UI_STRINGS.previousStep, language)}</span>
+                  <span>{locale.ui.previousStep}</span>
                 </button>
 
                 {currentStage !== 'tahallul' && (
@@ -628,7 +578,7 @@ export function StageGuidancePanel({
                     onClick={nextStage}
                     className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-5 py-2.5 text-xs font-extrabold text-white shadow transition hover:bg-emerald-500 active:scale-[0.98] sm:text-sm"
                   >
-                    <span>{t(UI_STRINGS.nextStep, language)}</span>
+                    <span>{locale.ui.nextStep}</span>
                     {isRtl ? (
                       <ArrowLeft className="h-4 w-4" />
                     ) : (

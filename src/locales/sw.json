@@ -1,0 +1,202 @@
+{
+  "ui": {
+    "appName": "Rafiq Al-Umrah 3D",
+    "appTagline": "Mwongozo shirikishi wa 3D wa Umrah hatua kwa hatua kwa kufuata Sunnah sahihi",
+    "startUmrah": "Anza Umrah",
+    "resumeSession": "Endelea Ulipoishia",
+    "chooseLanguage": "Chagua Lugha",
+    "genderLabel": "Rekebisha Hukumu za Fiqh",
+    "brother": "Mwanaume",
+    "sister": "Mwanamke",
+    "makkahTime": "Saa ya Makkah",
+    "themeAuto": "Otomatiki",
+    "themeNight": "Usiku",
+    "themeDay": "Mchana",
+    "batterySaver": "Hifadhi Betri (Haram)",
+    "highVisuals": "Ubora wa Juu wa 3D",
+    "inspect3D": "Tazama 3D Huru",
+    "previousStep": "Nyuma",
+    "nextStep": "Hatua Ijayo",
+    "lapCompletedTap": "Mzunguko Umekamilika",
+    "doubtButton": "Hakiki Idadi ya Mizunguko",
+    "ihramProhibitionsBtn": "Makatazo ya Ihram",
+    "companionBtn": "Mwongozo na Nje ya Mtandao",
+    "downloadOfflineAudio": "Hifadhi Sauti Zote kwa Matumizi Nje ya Mtandao",
+    "offlineReady": "Tayari Nje ya Mtandao Ndani ya Haram",
+    "downloading": "Inahifadhi...",
+    "minimizePanel": "Tazama Mandhari Kamili ya 3D",
+    "expandPanel": "Onyesha Mwongozo",
+    "rulingRukn": "Nguzo (Rukn)",
+    "rulingWajib": "Wajibu",
+    "rulingSunnah": "Sunnah Sahihi",
+    "playAudio": "Sikiliza",
+    "pauseAudio": "Simamisha",
+    "loopLabel": "Rudia",
+    "resetUmrah": "Anza Umrah Mpya",
+    "shareCompletion": "Shiriki Kukamilika",
+    "taqabbalAllah": "Allah akubali Umrah yako na akusamehe madhambi yako",
+    "greenLightsToggle": "Nipo Kwenye Eneo la Taa za Kijani",
+    "hydrationAlert": "Ukumbusho wa Maji: Kunywa maji mara kwa mara ili kuepuka uchovu.",
+    "audioModeSpeechFallback": "Usomaji wa Sauti",
+    "tabAudioPwa": "Sauti na Offline",
+    "tabProhibitions": "Makatazo ya Ihram",
+    "tabHaramTips": "Vidokezo vya Haram",
+    "volumeLabel": "Sauti",
+    "speedLabel": "Kasi",
+    "autoPlayLabel": "Cheza dua kiotomatiki kila hatua",
+    "audioFilesHeading": "Faili za MP3 /public/audio/ (pamoja na mbadala wa sauti):",
+    "capacitorHeading": "Ufungaji wa Programu ya Simu Capacitor",
+    "minutesUnit": "dak",
+    "webglFallbackTitle": "Hali ya Mwongozo (3D Haipatikani)",
+    "webglFallbackDesc": "Mandhari ya 3D hayapatikani kwenye kivinjari hiki, lakini vihesabu, dua na sauti zinafanya kazi kikamilifu."
+  },
+  "stages": {
+    "welcome": {
+      "title": "Rafiq Al-Umrah 3D",
+      "subtitle": "Nyumba Tukufu",
+      "summary": "Jiandae kiroho kwa safari yako ya Umrah hatua kwa hatua",
+      "landmarkLabel": "Kaaba Tukufu"
+    },
+    "ihram": {
+      "title": "1. Ihram na Miqat",
+      "subtitle": "Nia ya Umrah na Talbiyah",
+      "summary": "Oga (Ghusl), jipake manukato mwilini (wanaume), vaa mavazi ya Ihram, na tia nia katika Miqat.",
+      "landmarkLabel": "Dira ya Miqat kuelekea Makkah"
+    },
+    "masjid": {
+      "title": "2. Kuingia Masjid Al-Haram",
+      "subtitle": "Utulivu na Dua ya Kuingia Msikitini",
+      "summary": "Ingia kwa utulivu ukianza na mguu wa kulia na usome dua sahihi ya kuingia msikitini.",
+      "landmarkLabel": "Uwanja wa Mataf na Kaaba"
+    },
+    "tawaf": {
+      "title": "3. Tawaf (Mizunguko 7)",
+      "subtitle": "Mizunguko 7 kinyume cha saa kuanzia Jiwe Jeusi",
+      "summary": "Weka Kaaba upande wako wa kushoto na utembee nje ya Hijr Ismail kwa mizunguko 7 kamili.",
+      "landmarkLabel": "Jiwe Jeusi • Pembe ya Yemeni • Hijr Ismail"
+    },
+    "maqam": {
+      "title": "4. Maqam Ibrahim na Maji ya Zamzam",
+      "subtitle": "Rakaa 2 baada ya Tawaf na kunywa Zamzam",
+      "summary": "Swali rakaa 2 nyuma ya Maqam Ibrahim (Al-Kafirun na Al-Ikhlas), kisha unywe maji ya Zamzam.",
+      "landmarkLabel": "Maqam Ibrahim"
+    },
+    "sai": {
+      "title": "5. Sa’i: Safa na Marwa (Mizunguko 7)",
+      "subtitle": "Anzia Safa na malizia Marwa",
+      "summary": "Kutoka Safa hadi Marwa ni 1, kurudi Safa ni 2, na mzunguko wa 7 unamalizikia Marwa.",
+      "landmarkLabel": "Mas’a • Safa • Taa za Kijani • Marwa"
+    },
+    "tahallul": {
+      "title": "6. Tahallul (Kunyoa au Kupunguza Nywele)",
+      "subtitle": "Kukamilisha ibada ya Umrah",
+      "summary": "Wanaume hunyoa au kupunguza nywele zote; wanawake hukata kiasi cha ncha ya kidole.",
+      "landmarkLabel": "Umrah Imekamilika"
+    }
+  },
+  "landmarks": {
+    "blackStone": "Jiwe Jeusi (Mwanzo / Mwisho)",
+    "yemeniCorner": "Pembe ya Yemeni",
+    "hijrIsmail": "Hijr Ismail (Tembea Nje)",
+    "maqamIbrahim": "Maqam Ibrahim",
+    "zamzam": "Maji ya Zamzam",
+    "safa": "Mlima Safa (Mwanzo)",
+    "marwa": "Mlima Marwa (Mwisho)",
+    "greenZone": "Eneo la Taa za Kijani",
+    "compassToMakkah": "Mwelekeo wa Makkah"
+  },
+  "saiDirection": {
+    "safaToMarwa": "Mzunguko {n}: Safa → Marwa",
+    "marwaToSafa": "Mzunguko {n}: Marwa → Safa"
+  },
+  "content": {
+    "ihramChecklist": {
+      "ghusl": "Ghusl (kuoga) kabla ya Ihram (Sunnah)",
+      "perfume": "Paka manukato mwilini tu, si kwenye vazi la Ihram (wanaume)",
+      "attire": "Vaa Izar na Rida (wanaume) / mavazi ya heshima bila nikabu wala glavu (wanawake)",
+      "intention": "Tia nia katika Miqat: «Labbayka Allahumma Umrah»"
+    },
+    "talbiyah": {
+      "translation": "Nimekuitikia Ee Allah kwa ajili ya Umrah. Huna mshirika. Sifa zote, neema na ufalme ni Vyako.",
+      "source": "Sahih Al-Bukhari (1549) • Sahih Muslim (1184)",
+      "gradeBadge": "Muttafaqun Alayh"
+    },
+    "ghuslCitation": {
+      "translation": "Kuoga na kujipaka manukato kabla ya Ihram ni Sunnah iliyothibitishwa.",
+      "source": "Sahih Al-Bukhari (271) • Sahih Muslim (1189)",
+      "gradeBadge": "Sahih"
+    },
+    "enterMasjidDua": {
+      "translation": "Ingia kwa mguu wa kulia: «Kwa jina la Allah... Ee Allah, nifungulie milango ya rehema Zako.»",
+      "source": "Sahih Muslim (713) • Sahih Al-Bukhari (168)",
+      "gradeBadge": "Sahih"
+    },
+    "yemeniToBlackStoneDua": {
+      "translation": "«Mola wetu! Tupe mema duniani na mema akhera, na utulinde na adhabu ya Moto.» (Al-Baqarah 2:201)",
+      "source": "Qur'an (2:201) • Sunnah baina ya pembe mbili",
+      "gradeBadge": "Qur'an na Sunnah"
+    },
+    "tawafAlerts": {
+      "ramlIdtibaMale": "Sunnah kwa Wanaume (Mizunguko 1–3): Idtiba’ (kufunua bega la kulia) na Raml (kutembea haraka kwa hatua fupi).",
+      "normalPaceAlert": "Mizunguko 4–7: Tembea kwa utulivu pamoja na Dhikr na Dua.",
+      "hijrIsmailReminder": "Hukumu Muhimu: Hijr Ismail ni sehemu ya Kaaba; tembea nje ya ukuta wake daima (Bukhari 1584).",
+      "noFixedDuaNote": "Ufafanuzi wa Sunnah: Hakuna dua maalum kwa kila mzunguko; omba dua kwa dhati kutoka moyoni mwako.",
+      "doubtRule": "Kanuni ya Uhakika: Ukishuku kati ya mizunguko 3 au 4, chukua idadi ndogo yenye uhakika (3) na uendelee (Muslim 571)."
+    },
+    "maqamAndZamzam": {
+      "surahRef": "Surah Al-Baqarah (2:125) • Sahih Muslim (1218)",
+      "prayerNote": "Swali rakaa 2 nyuma ya Maqam Ibrahim (au mbali kidogo kuepuka msongamano): Al-Kafirun na Al-Ikhlas.",
+      "zamzamHadith": {
+        "translation": "«Hakika ni yenye baraka na ni chakula kinachoshibisha.» (Muslim 2473). Mtume ﷺ alikunywa Zamzam baada ya Tawaf (Bukhari 1635).",
+        "source": "Sahih Muslim (2473) • Sahih Al-Bukhari (1635)",
+        "gradeBadge": "Sahih"
+      }
+    },
+    "saiContent": {
+      "safaDua": {
+        "translation": "Katika Safa na Marwa: Elekea Qibla, sema Allahu Akbar mara 3, soma Dhikr hii kisha uombe dua mara 3.",
+        "source": "Sahih Muslim (1218) • Hadithi ya Jabir bin Abdillah",
+        "gradeBadge": "Sahih Muslim"
+      },
+      "greenLightsMaleAlert": "Eneo la Taa za Kijani: Ni Sunnah kwa wanaume kukimbia taratibu baina ya alama mbili za kijani.",
+      "greenLightsFemaleAlert": "Eneo la Taa za Kijani: Wanawake hutembea kwa mwendo wao wa kawaida bila kukimbia."
+    },
+    "tahallulContent": {
+      "citation": {
+        "translation": "Mtume ﷺ aliomba msamaha mara 3 kwa wanaonyoa na mara 1 kwa wanaopunguza. Wanawake hukata kiasi cha ncha ya kidole.",
+        "source": "Sahih Al-Bukhari (1727) • Sahih Muslim (1301)",
+        "gradeBadge": "Muttafaqun Alayh"
+      }
+    },
+    "ihramProhibitions": [
+      "Kukata nywele au kucha.",
+      "Kujipaka manukato baada ya kuingia katika Ihram.",
+      "Wanaume: kuvaa nguo zilizoshonwa (shati, suruali, soksi).",
+      "Wanaume: kufunika kichwa; wanawake: kuvaa nikabu au glavu.",
+      "Tendo la ndoa, kufunga ndoa, mabishano na maneno maovu.",
+      "Kuwinda wanyama wa nchi kavu au kuharibu miti ya Haram."
+    ],
+    "emergencyTips": [
+      {
+        "title": "Vitu Vilivyopotea na Sehemu za Kukutana",
+        "body": "Kumbuka namba ya mlango ulioingilia (mfano Mlango 79). Ofisi za vitu vilivyopotea ziko katika nyua za nje."
+      },
+      {
+        "title": "Viti vya Magurudumu na Magari ya Umeme",
+        "body": "Viti rasmi na magari ya umeme yanapatikana katika ghorofa za juu kwa wazee na wenye mahitaji maalum."
+      },
+      {
+        "title": "Maji na Usalama Kwenye Msongamano",
+        "body": "Kunywa maji kila baada ya mizunguko 2. Usisukume watu kugusa Jiwe Jeusi; kuashiria kwa mkono na Takbir ni Sunnah (Bukhari 1612)."
+      }
+    ]
+  },
+  "audioTracks": {
+    "talbiyah": "Talbiyah ya Mtume",
+    "enter_masjid": "Dua ya Kuingia Msikitini",
+    "yemeni_dua": "Dua ya Pembe ya Yemeni",
+    "maqam_ibrahim": "Aya ya Maqam Ibrahim",
+    "safa_marwa": "Kisomo cha Safa na Marwa",
+    "lap_chime": "Sauti ya Kukamilika Mzunguko"
+  }
+}
